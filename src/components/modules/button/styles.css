@@ -1,0 +1,37 @@
+.button-root {
+  --button-color: var(--accent);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--button-color);
+  background: var(--button-color);
+  color: #14141c;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.button-root:hover {
+  opacity: 0.85;
+}
+
+.button-root:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button-root[data-variant='outline'] {
+  background: transparent;
+  color: var(--button-color);
+}
+
+.button-root[data-variant='outline']:hover {
+  background: color-mix(in srgb, var(--button-color) 13%, transparent);
+  opacity: 1;
+}
