@@ -1,0 +1,128 @@
+:root{
+  /* fontes*/
+
+  --font-heading: 'LINE Seed JP', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+
+  /*titulos*/
+
+/* H1 */
+  --font-h1-family: var(--font-heading);
+  --font-h1-size: 40px;
+  --font-h1-weight: 800;
+  --font-h1-line-height: 46px;
+
+  /* H2 */
+  --font-h2-family: var(--font-heading);
+  --font-h2-size: 32px;
+  --font-h2-weight: 700;
+  --font-h2-line-height: 40px;
+
+  /* H3 */
+  --font-h3-family: var(--font-heading);
+  --font-h3-size: 24px;
+  --font-h3-weight: 700;
+  --font-h3-line-height: 28px;
+
+  /* H4 */
+  --font-h4-family: var(--font-body);
+  --font-h4-size: 20px;
+  --font-h4-weight: 700;
+  --font-h4-line-height: 24px;
+
+
+/*corpo*/
+
+ /* Lead */
+  --font-lead-family: var(--font-body);
+  --font-lead-size: 20px;
+  --font-lead-weight: 400;
+  --font-lead-line-height: 28px;
+
+  /* Body */
+  --font-body-size: 16px;
+  --font-body-weight: 400;
+  --font-body-line-height: 20px;
+
+  /* Medium */
+  --font-medium-size: 14px;
+  --font-medium-weight: 400;
+  --font-medium-line-height: 24px;
+  --font-medium-letter-spacing: 0.09px;
+
+  /* Caption */
+  --font-caption-size: 12px;
+  --font-caption-weight: 400;
+  --font-caption-line-height: 16px;
+
+
+  /*inteface*/
+
+   /* Texto de botão */
+  --font-button-size: 16px;
+  --font-button-weight: 700;
+  --font-button-line-height: 20px;
+
+  /* Label */
+  --font-label-size: 16px;
+  --font-label-weight: 700;
+  --font-label-line-height: 20px;
+
+  /* Link */
+  --font-link-size: 16px;
+  --font-link-weight: 700;
+  --font-link-line-height: 20px;
+
+  /* Link pequeno */
+  --font-link-small-size: 14px;
+  --font-link-small-weight: 700;
+  --font-link-small-line-height: normal;
+
+}
+
+
+/* LINE SEED JP */
+
+@font-face {
+  font-family: 'LINE Seed JP';
+  src: url('/fonts/line-seed-jp/LINESeedJP-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed JP';
+  src: url('/fonts/line-seed-jp/LINESeedJP-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LINE Seed JP';
+  src: url('/fonts/line-seed-jp/LINESeedJP-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('/fonts/nunito-sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf')
+    format('truetype');
+
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('/fonts/nunito-sans/NunitoSans-Italic-VariableFont_YTLC,opsz,wdth,wght.ttf')
+    format('truetype');
+
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
