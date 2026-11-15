@@ -1,37 +1,90 @@
 .button-root {
-  --button-color: var(--accent);
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--button-color);
-  background: var(--button-color);
-  color: #14141c;
+
+  padding: 16px;
+  width: 79px;
+  height: 48px;
+
+  border: 1px solid ;
+  border-radius: 12px;
+
   font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  transition:
-    background-color 0.15s ease,
-    opacity 0.15s ease;
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.button-root:hover {
-  opacity: 0.85;
+/*botao primario*/
+
+.button-primary {
+  background-color: var(--color-button-primary);
+  color: var(--neutro-100);
 }
 
-.button-root:disabled {
-  opacity: 0.4;
+.button-primary:hover:not(:disabled) {
+  background-color: var(--color-button-primary-pressed);
+}
+
+.button--primary:active:not(:disabled) {
+  background-color: var(--color-button-primary-pressed);
+}
+
+
+/*botao secundario*/
+
+.button-secundary {
+  background-color: var(--color-button-secondary);
+  color: var(--color-button-secondary-text);
+  border: 1px solid var(--color-button-secondary-border);
+}
+
+.button-secundary:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-pressed);
+}
+
+.button--secondary:active:not(:disabled) {
+  background-color: var(--color-button-secondary-pressed);
+}
+
+
+/*estado de foco*/
+
+.button:focus-visible{
+  outline: 2px solid var(--azul-escuro);
+  outline-offset: 3px;
+}
+
+
+/*botao primario desabilitado*/
+
+.button-primary:disabled{
+  background-color: var(color-button-primary-disabled);
+  color: var(--color-primary-disabled-text);
+  cursor: not-allowed;
+}
+.button-secundary:disabled{
+  background-color: var(color-button-secondary-disabled);
+  border-color: var(--color-button-secundary-disabled);
+  color: var(--color-secondary-disabled-text);
   cursor: not-allowed;
 }
 
-.button-root[data-variant='outline'] {
-  background: transparent;
-  color: var(--button-color);
+
+.button__spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.7s linear infinite;
 }
 
-.button-root[data-variant='outline']:hover {
-  background: color-mix(in srgb, var(--button-color) 13%, transparent);
-  opacity: 1;
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

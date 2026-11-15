@@ -1,30 +1,43 @@
-import type { ComponentProps, CSSProperties } from 'react'
-import type { ColorToken } from '@/types'
-import { getColorVar } from '@/utils/get-color-var'
-import './styles.css'
+import './styles.css';
 
-interface ButtonProps extends ComponentProps<'button'> {
-  color?: ColorToken
-  variant?: 'solid' | 'outline'
+type buttonVariant = 'primary' | 'secondary';
+
+interface ButtonProps {
+  children: React.ReactNode;
+  variant?: buttonVariant;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  loading?: boolean;
+  onClick?: () => void;
+  className?: string;
 }
 
 export function Button({
-  color = 'accent',
-  variant = 'solid',
-  type = 'button',
-  style,
   children,
-  ...rest
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  loading = false,
+  onClick,
+  className = '',
 }: ButtonProps) {
+
   return (
     <button
-      type={type}
-      className="button-root"
-      data-variant={variant}
-      style={{ '--button-color': getColorVar(color), ...style } as CSSProperties}
-      {...rest}
+    type={type}
+    className={`button-root ${variant} ${className}`}
+    disabled={disabled || loading}
+    onClick={onClick}
+    aria-busy={loading}
     >
+    {loading && (
+        <span
+          className="button__spinner"
+          aria-hidden="true"
+        />
+      )}
+
       {children}
     </button>
-  )
+  );
 }
