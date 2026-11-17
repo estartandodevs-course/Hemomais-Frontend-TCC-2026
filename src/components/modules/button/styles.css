@@ -62,12 +62,12 @@
 /*botao primario desabilitado*/
 
 .button-primary:disabled{
-  background-color: var(color-button-primary-disabled);
+  background-color: var(--color-button-primary-disabled);
   color: var(--color-primary-disabled-text);
   cursor: not-allowed;
 }
 .button-secundary:disabled{
-  background-color: var(color-button-secondary-disabled);
+  background-color: var(--color-button-secondary-disabled);
   border-color: var(--color-button-secundary-disabled);
   color: var(--color-secondary-disabled-text);
   cursor: not-allowed;
