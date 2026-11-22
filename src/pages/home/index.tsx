@@ -15,7 +15,7 @@ export function Home() {
 
       <div className="home-actions">
         <Button onClick={() => setCount((c) => c + 1)}>Cliques: {count}</Button>
-        <Button variant="outline" onClick={() => setCount(0)} disabled={count === 0}>
+        <Button variant="secondary" onClick={() => setCount(0)} disabled={count === 0}>
           Zerar
         </Button>
         <Link to="/rota-que-nao-existe" className="home-link">
