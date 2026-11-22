@@ -1,128 +1,72 @@
-:root{
-  /* fontes*/
+@theme {
+  /* fontes */
+  --font-heading: "LINE Seed JP", sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
 
-  --font-heading: 'LINE Seed JP', sans-serif;
-  --font-body: 'Nunito Sans', sans-serif;
+  /* titulos */
 
-  /*titulos*/
-
-/* H1 */
-  --font-h1-family: var(--font-heading);
-  --font-h1-size: 40px;
-  --font-h1-weight: 800;
-  --font-h1-line-height: 46px;
+  /* H1 */
+  --text-h1: 40px;
+  --text-h1--line-height: 46px;
+  --text-h1--font-weight: 800;
 
   /* H2 */
-  --font-h2-family: var(--font-heading);
-  --font-h2-size: 32px;
-  --font-h2-weight: 700;
-  --font-h2-line-height: 40px;
+  --text-h2: 32px;
+  --text-h2--line-height: 40px;
+  --text-h2--font-weight: 700;
 
   /* H3 */
-  --font-h3-family: var(--font-heading);
-  --font-h3-size: 24px;
-  --font-h3-weight: 700;
-  --font-h3-line-height: 28px;
+  --text-h3: 24px;
+  --text-h3--line-height: 28px;
+  --text-h3--font-weight: 700;
 
   /* H4 */
-  --font-h4-family: var(--font-body);
-  --font-h4-size: 20px;
-  --font-h4-weight: 700;
-  --font-h4-line-height: 24px;
+  --text-h4: 20px;
+  --text-h4--line-height: 24px;
+  --text-h4--font-weight: 700;
 
+  /* corpo */
 
-/*corpo*/
-
- /* Lead */
-  --font-lead-family: var(--font-body);
-  --font-lead-size: 20px;
-  --font-lead-weight: 400;
-  --font-lead-line-height: 28px;
+  /* Lead */
+  --text-lead: 20px;
+  --text-lead--line-height: 28px;
+  --text-lead--font-weight: 400;
 
   /* Body */
-  --font-body-size: 16px;
-  --font-body-weight: 400;
-  --font-body-line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 400;
 
   /* Medium */
-  --font-medium-size: 14px;
-  --font-medium-weight: 400;
-  --font-medium-line-height: 24px;
-  --font-medium-letter-spacing: 0.09px;
+  --text-medium: 14px;
+  --text-medium--line-height: 24px;
+  --text-medium--font-weight: 400;
+  --text-medium--letter-spacing: 0.09px;
 
   /* Caption */
-  --font-caption-size: 12px;
-  --font-caption-weight: 400;
-  --font-caption-line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
 
+  /* interface */
 
-  /*inteface*/
-
-   /* Texto de botão */
-  --font-button-size: 16px;
-  --font-button-weight: 700;
-  --font-button-line-height: 20px;
+  /* Texto de botão */
+  --text-button: 16px;
+  --text-button--line-height: 20px;
+  --text-button--font-weight: 700;
 
   /* Label */
-  --font-label-size: 16px;
-  --font-label-weight: 700;
-  --font-label-line-height: 20px;
+  --text-label: 16px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 700;
 
   /* Link */
-  --font-link-size: 16px;
-  --font-link-weight: 700;
-  --font-link-line-height: 20px;
+  --text-link: 16px;
+  --text-link--line-height: 20px;
+  --text-link--font-weight: 700;
 
   /* Link pequeno */
-  --font-link-small-size: 14px;
-  --font-link-small-weight: 700;
-  --font-link-small-line-height: normal;
-
-}
-
-
-/* LINE SEED JP */
-
-@font-face {
-  font-family: 'LINE Seed JP';
-  src: url('/fonts/line-seed-jp/LINESeedJP-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'LINE Seed JP';
-  src: url('/fonts/line-seed-jp/LINESeedJP-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'LINE Seed JP';
-  src: url('/fonts/line-seed-jp/LINESeedJP-ExtraBold.ttf') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nunito Sans';
-  src: url('/fonts/nunito-sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf')
-    format('truetype');
-
-  font-weight: 200 1000;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nunito Sans';
-  src: url('/fonts/nunito-sans/NunitoSans-Italic-VariableFont_YTLC,opsz,wdth,wght.ttf')
-    format('truetype');
-
-  font-weight: 200 1000;
-  font-style: italic;
-  font-display: swap;
+  --text-link-small: 14px;
+  --text-link-small--line-height: normal;
+  --text-link-small--font-weight: 700;
 }

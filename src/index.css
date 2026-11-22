@@ -1,4 +1,4 @@
-@import './styles/colors.css';
-@import './styles/typography.css';
-@import './styles/global.css';
-
+@import "tailwindcss";
+@import "./styles/colors.css";
+@import "./styles/typography.css";
+@import "./styles/global.css";

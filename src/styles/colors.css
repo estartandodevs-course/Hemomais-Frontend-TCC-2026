@@ -1,105 +1,69 @@
+@theme {
+  /*  Paleta (primitivos) */
+  --color-azul-claro: #c2d5db;
+  --color-azul-acinzentado: #7f929d;
+  --color-azul-escuro: #083359;
+  --color-azul-600: #06294a;
+  --color-azul-700: #041f38;
 
+  --color-neutro-0: #ffffff;
+  --color-neutro-50: #f5f5f5;
+  --color-neutro-100: #f2f2f2;
+  --color-neutro-200: #e4e7ea;
+  --color-neutro-300: #cbd2d7;
+  --color-neutro-400: #9aa5ae;
+  --color-neutro-600: #555555;
+  --color-preto: #222222;
 
-:root{
-  /* Cores azuis */
+  --color-vermelho: #c1252a;
 
-  --azul-claro:#C2D5DB;
-  --azul-acinzentado:#7F929D;
-  --azul-escuro: #083359;
-  --azul-600: #06294A;
-  --azul-700: #041F38;
+  /* Feedback */
+  --color-error: #e51717;
+  --color-success: #167135;
+  --color-warning: #d77d10;
+  --color-info: #2485ea;
 
+  /*Fundos*/
+  --color-page: var(--color-neutro-100);
+  --color-surface: var(--color-neutro-0);
+  --color-subtle: #eef4f7;
+  --color-disabled: var(--color-neutro-300);
+  --color-inverse: var(--color-azul-escuro);
 
-  /* Cores neutras */
+  /* Texto */
+  --color-title: var(--color-azul-700);
+  --color-paragraph: var(--color-neutro-600);
+  --color-support: var(--color-neutro-600);
+  --color-items: var(--color-preto);
+  --color-on-inverse: var(--color-neutro-0);
 
-  --neutro-0: #FFFFFF;
-  --neutro-50: #F5F5F5;
-  --neutro-100: #F2F2F2;
-  --neutro-200: #E4E7EA;
-  --neutro-300: #CBD2D7;
-  --neutro-400: #9AA5AE;
-  --neutro-600: #555555;
-  --preto: #222222;
+  /* Bordas.*/
+  --color-line: var(--color-azul-escuro);
+  --color-line-subtle: var(--color-azul-claro);
+  --color-line-input: var(--color-azul-acinzentado);
+  --color-line-disabled: var(--color-neutro-600);
 
+  /* Botões */
+  --color-btn-primary: var(--color-azul-escuro);
+  --color-btn-primary-hover: var(--color-azul-700);
+  --color-btn-primary-pressed: var(--color-azul-700);
+  --color-btn-primary-disabled: var(--color-neutro-300);
+  --color-btn-primary-disabled-text: var(--color-neutro-600);
+  --color-btn-primary-text: var(--color-azul-escuro);
+  --color-btn-primary-text-hover: var(--color-neutro-100);
 
-  /* vermelho */
+  --color-btn-secondary: var(--color-neutro-100);
+  --color-btn-secondary-border: var(--color-azul-escuro);
+  --color-btn-secondary-hover: var(--color-neutro-200);
+  --color-btn-secondary-pressed: var(--color-neutro-400);
+  --color-btn-secondary-disabled: var(--color-neutro-300);
+  --color-btn-secondary-disabled-text: var(--color-neutro-600);
+  --color-btn-secondary-text: var(--color-azul-escuro);
 
-  --vermelho: #C1252A;
-
-
-  /* cores de destaque */
-
-  --atencao: #D77D10;
-  --informacao: #2485EA;
-  --erro: #E51717;
-  --sucesso: #167135;
-}
-
-
-:root{
-  /* fundo */
-
-  --color-background-page: var(--neutro-100);
-  --color-background-surface: var(--neutro-0);
-  --color-background-subtle: #EEF4F7;
-  --color-background-disabled: var(--neutro-300);
-  --color-background-inverse: var(--azul-escuro);
-
-
-  /* texto */
-
-  --color-text-title: var(--azul-700);
-  --color-text-paragraph: var(--neutro-600);
-  --color-text-support: var(--neutro-600);
-  --color-text-inverse: var(--neutro-0);
-  --color-text-items: var(--preto);
-
-
-  /* bordas */
-
-  --color-border-subtle: var(--azul-claro);
-  --color-border-default: var(--azul-escuro);
-  --color-border-error: var(--erro);
-  --color-border-disabled: var(--neutro-600);
-  --color-border-inputs: var(--azul-acinzentado);
-
-
-  /* feedback */
-
-  --color-feedback-error: var(--erro);
-  --color-feedback-success: var(--sucesso);
-  --color-feedback-warning: var(--atencao);
-  --color-feedback-info: var(--informacao);
-
-
-  /*botoes e inputs*/
-
- /* Secundário / Padrão */
-  --color-button-secondary: var(--neutro-100);
-
-  /* Primário */
-  --color-button-primary: var(--azul-escuro);
-  --color-button-primary-hover: var(--azul-700);
-  --color-button-primary-pressed: var(--azul-700);
-  --color-button-primary-disabled: var(--neutro-300);
-  --color-button-primary-disabled-text: var(--neutro-600);
-
-  /* Primário / Texto */
-  --color-button-primary-text: var(--azul-escuro);
-  --color-button-primary-text-hover: var(--neutro-100);
-
-  /* Secundário */
-  --color-button-secondary-border: var(--neutro-300);
-  --color-button-secondary-hover: var(--neutro-200);
-  --color-button-secondary-pressed: var(--neutro-400);
-  --color-button-secondary-disabled: var(--neutro-300);
-  --color-button-secondary-disabled-text: var(--neutro-600);
-  --color-button-secondary-text: var(--azul-escuro);
-
-  /* Inputs */
-  --color-input-text-input: var(--neutro-600);
-  --color-input-text-disabled: var(--neutro-600);
-  --color-input-text-radio: var(--preto);
-  --color-input-text-support: var(--neutro-600);
-  --color-input-text-typed: var(--preto);
+  /*  Inputs */
+  --color-input-text: var(--color-neutro-600);
+  --color-input-typed: var(--color-preto);
+  --color-input-radio: var(--color-preto);
+  --color-input-support: var(--color-neutro-600);
+  --color-input-disabled: var(--color-neutro-600);
 }

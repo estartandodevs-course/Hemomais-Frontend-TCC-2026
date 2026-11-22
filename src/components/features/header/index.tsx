@@ -1,30 +1,26 @@
-import { Link } from 'react-router'
-import './styles.css'
-import { Icon } from '@iconify/react';
-import { Button } from '@/components/modules/button';
-
-
+import { Link } from "react-router";
+import { Icon } from "@iconify/react";
+import { Button } from "@/components/modules/button";
 
 export function Header() {
   return (
-
-    <header className="header-root">
-
-      <Link to="/" className="header-logo">
+    <header className="flex h-20 w-full items-center justify-between px-5 py-3" md:px-10 lg:px-20>
+      <Link to="/" className="h-10 w-35">
         <img src="img/logo.png" alt="Logo hemo+" />
       </Link>
 
-      <div className='action-header'>
-      <div className='button-header'>
-      <Button variant="primary" type="button" className='button-header'>
-        Entrar
-      </Button>
-      </div>
+      <div className="flex gap-5">
+        <Button variant="secondary" type="button">
+          Entrar
+        </Button>
 
-      <div className='icone-header'>
-      <Icon icon="mdi:menu" width="44" height="44" />
-    </div>
-    </div>
+        <Icon
+          icon="mdi:menu"
+          width="44"
+          height="44"
+          className="flex items-center text-azul-escuro"
+        />
+      </div>
     </header>
-  )
+  );
 }

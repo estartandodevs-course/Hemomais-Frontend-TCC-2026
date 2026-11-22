@@ -1,67 +1,92 @@
-import { Link } from 'react-router'
-import { Icon } from '@iconify/react'
-import './styles.css'
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { Icon } from "@iconify/react";
+
+function FooterUl({ children }: { children: ReactNode }) {
+  return <ul className="m-0 flex list-none flex-col gap-2 p-0 text-body">{children}</ul>;
+}
+
+function FooterLi({ children, caminho }: { children: ReactNode; caminho?: string }) {
+  const classes = "flex items-center gap-2 text-inherit no-underline";
+
+  return (
+    <li>
+      {caminho ? (
+        <a href={caminho} className={classes}>
+          {children}
+        </a>
+      ) : (
+        <span className={classes}>{children}</span>
+      )}
+    </li>
+  );
+}
+
+function FooterH3({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="mb-4 flex-wrap text-body text-button--line-height text-azul-escuro">
+      {children}
+    </h3>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="footer-root">
+    <footer className="min-h-75 w-full border-t-2 border-t-azul-claro px-20 pt-14.5 pb-6">
+      <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] grid-rows-[1fr_auto] gap-x-10">
+        <section className="flex flex-col gap-2">
+          <Link to="/" className="footer-logo">
+            <img className="h-7.25 w-27" src="img/logo.png" alt="logo hemo+" />
+          </Link>
 
-      <section className='footer-brand'>
-      <Link to="/" className="footer-logo">
-        <img src="img/logo.png" alt="logo hemo+" />
-      </Link>
-
-      <p>Sua doação faz a diferença.</p>
-        <p>Volte a doar e continue salvando vidas!</p>
-      </section>
-
-        <section className='footer-column'>
-          <h3>Institucional</h3>
-
-        <ul>
-          <li><a href="#">Sobre o Hemo+</a></li>
-          <li><a href="#">Termos de uso</a></li>
-          <li><a href="#">Privacidade</a></li>
-          <li><a href="#">Perguntas frequentes</a></li>
-        </ul>
+          <p>Sua doação faz a diferença.</p>
+          <p>Volte a doar e continue salvando vidas!</p>
         </section>
 
-        <section className='footer-column'>
-          <h3>Navegação</h3>
+        <section className="">
+          <FooterH3>Institucional</FooterH3>
 
-        <ul>
-          <li><a href="#">Quando posso doar?</a></li>
-          <li><a href="#">Onde você quer doar?</a></li>
-          <li><a href="#">Para hemocentros</a></li>
-        </ul>
-      </section>
+          <FooterUl>
+            <FooterLi caminho="#">Sobre o Hemo+</FooterLi>
+            <FooterLi caminho="#">Termos de uso</FooterLi>
+            <FooterLi caminho="#">Privacidade</FooterLi>
+            <FooterLi caminho="#"> Perguntas frequentes </FooterLi>
+          </FooterUl>
+        </section>
 
-      <section className='footer-column'>
-        <h3>Contato</h3>
+        <section className="">
+          <FooterH3>Navegação</FooterH3>
 
-        <ul>
-          <li>
-          <a href="mailto:contato@hemo+.com">
-              <Icon icon="mdi:email-outline" />
-            contato@hemo+.com
-            </a>
-            </li>
+          <FooterUl>
+            <FooterLi caminho="#">Quando posso doar?</FooterLi>
+            <FooterLi caminho="#">Onde você quer doar?</FooterLi>
+            <FooterLi caminho="#">Para hemocentros</FooterLi>
+          </FooterUl>
+        </section>
 
-          <li>
-              <Icon icon="mdi:map-marker-outline" />
-            Brasil
-          </li>
-          <li>
-            <Icon icon="mdi:card-account-details-outline" />
-            CNPJ 00.000.000/0001-00
-          </li>
-        </ul>
-      </section>
+        <section className="">
+          <FooterH3>Contato</FooterH3>
 
-      <div className='footer-copyright'>
-      <small>© 2026 Hemo+. Todos os direitos reservados.</small>
+          <FooterUl>
+            <FooterLi caminho="#">
+              <Icon icon="mdi:email-outline" className="size-5" />
+              contato@hemo+.com
+            </FooterLi>
+            <FooterLi>
+              <Icon icon="mdi:map-marker-outline" className="size-5" />
+              Brasil
+            </FooterLi>
+            <FooterLi>
+              <Icon icon="mdi:card-account-details-outline" className="size-5" />
+              CNPJ 00.000.000/0001-00
+            </FooterLi>
+          </FooterUl>
+        </section>
       </div>
 
+      <div className="mt-4 border-t-2 border-azul-claro pt-4">
+        <small>© 2026 Hemo+. Todos os direitos reservados.</small>
+      </div>
     </footer>
-  )
+  );
 }
