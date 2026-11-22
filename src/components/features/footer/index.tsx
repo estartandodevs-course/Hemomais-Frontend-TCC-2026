@@ -23,11 +23,7 @@ function FooterLi({ children, caminho }: { children: ReactNode; caminho?: string
 }
 
 function FooterH3({ children }: { children: ReactNode }) {
-  return (
-    <h3 className="mb-4 flex-wrap text-body text-button--line-height text-azul-escuro">
-      {children}
-    </h3>
-  );
+  return <h3 className="mb-4 flex-wrap text-button text-azul-escuro">{children}</h3>;
 }
 
 export function Footer() {
