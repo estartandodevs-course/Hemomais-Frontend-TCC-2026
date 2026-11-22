@@ -5,7 +5,7 @@ export function Home() {
   return (
     <section className="relative h-127.75 w-full overflow-hidden">
       <img
-        src="/img/banner.png"
+        src="/img/banner-home.png"
         alt="banner Hemo+"
         className="absolute inset-0 h-127.75 w-full object-cover"
         fetchPriority="high"
