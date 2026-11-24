@@ -10,6 +10,10 @@
   --text-h1--line-height: 46px;
   --text-h1--font-weight: 800;
 
+  --text-h1-mobile: 24px;
+  --text-h1-mobile--line-height: 28px;
+  --text-h1-mobile--font-weight: 800;
+
   /* H2 */
   --text-h2: 32px;
   --text-h2--line-height: 40px;

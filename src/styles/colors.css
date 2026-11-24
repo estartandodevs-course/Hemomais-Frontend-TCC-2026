@@ -31,7 +31,7 @@
   --color-inverse: var(--color-azul-escuro);
 
   /* Texto */
-  --color-title: var(--color-azul-700);
+  --color-title: var(--color-azul-escuro);
   --color-paragraph: var(--color-neutro-600);
   --color-support: var(--color-neutro-600);
   --color-items: var(--color-preto);
