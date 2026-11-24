@@ -4,14 +4,14 @@ import { Button } from "@/components/modules/button";
 
 export function Header() {
   return (
-    <header className="flex h-20 w-full items-center justify-between px-5 py-3" md:px-10 lg:px-20>
+    <header className="flex h-20 w-full items-center justify-between px-5 py-3 md:px-10 lg:px-20">
       <Link to="/" className="h-10 w-35">
         <img src="img/logo.png" alt="Logo hemo+" />
       </Link>
 
       <div className="flex gap-5">
         <Button variant="secondary" type="button">
-          Entrar
+          <Link to="/entrar">Entrar</Link>
         </Button>
 
         <Icon
