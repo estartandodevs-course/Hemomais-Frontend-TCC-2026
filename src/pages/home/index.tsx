@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Icon } from "@iconify/react";
 import { Select } from "@/components/modules/select";
-import { Card } from "@/components/features/cards";
+import { CardLocal } from "@/components/features/cards-local";
 import { CardActions } from "@/components/modules/cards-actions";
 
 export function Home() {
@@ -43,12 +43,12 @@ export function Home() {
         </div>
       </section>
 
-      <section className="px-20 pt-20 pb-16">
+      <section className="px-4.25 pt-7.5 pb-6 md:px-20 md:pt-20 md:pb-16">
         <div className="rounded-lg bg-white px-10 pt-8 pb-12.75">
-          <h2 className="pb-8">Onde voce quer doar?</h2>
+          <h2 className="pb-6 text-h4 md:pb-8 md:text-h2">Onde voce quer doar?</h2>
           <div className="flex gap-4">
             <Select
-              className="max-w-85.5"
+              className="w-full max-w-129.5"
               helperText="Por enquanto, apenas locais do Rio Grande do Sul"
             />
           </div>
@@ -56,36 +56,42 @@ export function Home() {
       </section>
 
       <section className="px-20 pt-10 pb-16">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h3 className="pb-8">Locais de doação</h3>
-          <Link className="text-button underline" to="/locais">
+          <Link className="flex items-start text-button underline" to="/locais">
             Todos os locais
             <Icon icon="akar-icons:arrow-right" className="size-4" />
           </Link>
         </div>
 
-        <div className="flex gap-6">
-          <Card
-            title="Banco de Sangue - Santa Casa de Porto Alegre"
-            address="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
-            hours="Segunda à Sexta das 8h às 17h30"
-            aboutHref="/locais/santa-casa"
-            scheduleHref="/agendar/santa-casa"
-          />
+        <div className="flex flex-col gap-10 md:flex-row md:flex-wrap">
+          <div className="w-full md:flex-1">
+            <CardLocal
+              nome="Banco de Sangue - Santa Casa de Porto Alegre"
+              endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
+              horario="Segunda à Sexta das 8h às 17h30"
+              rota="/locais/santa-casa"
+              rotaAgendamento="/agendar/santa-casa"
+            />
+          </div>
 
-          <Card
-            title="Banco de Sangue Hospital de Clínicas"
-            address="R. São Manoel, 543 - Rio Branco, Porto Alegre - RS"
-            hours="Segunda à Sexta das 8h às 17h. Sábado 8h às 12h"
-            aboutHref="/locais/clinicas"
-          />
+          <div className="w-full md:flex-1">
+            <CardLocal
+              nome="Banco de Sangue Hospital de Clínicas"
+              endereco="R. São Manoel, 543 - Rio Branco, Porto Alegre - RS"
+              horario="Segunda à Sexta das 8h às 17h. Sábado 8h às 12h"
+              rota="/locais/clinicas"
+            />
+          </div>
 
-          <Card
-            title="Pulsa RS - Unidade Moinhos de Vento"
-            address="R. Tiradentes, 333 - subsolo - Moinhos de Vento, Porto Alegre - RS"
-            hours="Segunda à Sexta das 7h30 às 14h. Sábado 7h30 às 12h"
-            aboutHref="/locais/clinicas"
-          />
+          <div className="w-full md:flex-1">
+            <CardLocal
+              nome="Pulsa RS - Unidade Moinhos de Vento"
+              endereco="R. Tiradentes, 333 - subsolo - Moinhos de Vento, Porto Alegre - RS"
+              horario="Segunda à Sexta das 7h30 às 14h. Sábado 7h30 às 12h"
+              rota="/locais/moinhos"
+            />
+          </div>
         </div>
       </section>
 

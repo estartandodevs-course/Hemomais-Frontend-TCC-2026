@@ -8,7 +8,7 @@ export function AvaliaçaoIntroduçao() {
 
   return (
     <>
-      <section className="border-t-2 border-azul-claro">
+      <section>
         <div className="pt-10 pb-20 pl-20">
           <Link className="flex justify-start gap-2 text-button" to="/">
             <Icon icon="akar-icons:arrow-left" className="size-4" />
