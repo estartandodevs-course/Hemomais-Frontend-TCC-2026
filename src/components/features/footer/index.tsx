@@ -28,8 +28,8 @@ function FooterH3({ children }: { children: ReactNode }) {
 
 export function Footer() {
   return (
-    <footer className="min-h-75 w-full border-t-2 border-t-azul-claro px-20 pt-14.5 pb-6">
-      <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] grid-rows-[1fr_auto] gap-x-10">
+    <footer className="min-h-75 w-full border-t-2 border-t-azul-claro px-5 pt-10 pb-6 md:px-20 md:pt-14.5 xl:px-20">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-x-10">
         <section className="flex flex-col gap-2">
           <Link to="/" className="footer-logo">
             <img className="h-7.25 w-27" src="img/logo.png" alt="logo hemo+" />
@@ -60,7 +60,7 @@ export function Footer() {
           </FooterUl>
         </section>
 
-        <section className="">
+        <section className="col-span-2 md:col-span-1">
           <FooterH3>Contato</FooterH3>
 
           <FooterUl>
@@ -80,7 +80,7 @@ export function Footer() {
         </section>
       </div>
 
-      <div className="mt-4 border-t-2 border-azul-claro pt-4">
+      <div className="mt-10 border-t-2 border-azul-claro pt-5">
         <small>© 2026 Hemo+. Todos os direitos reservados.</small>
       </div>
     </footer>

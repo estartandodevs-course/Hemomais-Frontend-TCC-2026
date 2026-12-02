@@ -55,47 +55,47 @@ export function Home() {
         </div>
       </section>
 
-      <section className="px-20 pt-10 pb-16">
+      <section className="px-4.25 pt-6 md:px-20 md:pt-10 md:pb-16">
         <div className="flex items-center justify-between gap-2">
           <h3 className="pb-8">Locais de doação</h3>
-          <Link className="flex items-start text-button underline" to="/locais">
+          <Link className="hidden items-center pb-8 text-button underline md:flex" to="/locais">
             Todos os locais
             <Icon icon="akar-icons:arrow-right" className="size-4" />
           </Link>
         </div>
 
-        <div className="flex flex-col gap-10 md:flex-row md:flex-wrap">
-          <div className="w-full md:flex-1">
-            <CardLocal
-              nome="Banco de Sangue - Santa Casa de Porto Alegre"
-              endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
-              horario="Segunda à Sexta das 8h às 17h30"
-              rota="/locais/santa-casa"
-              rotaAgendamento="/agendar/santa-casa"
-            />
-          </div>
+        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <CardLocal
+            nome="Banco de Sangue - Santa Casa de Porto Alegre"
+            endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
+            horario="Segunda à Sexta das 8h às 17h30"
+            rota="/locais/santa-casa"
+            rotaAgendamento="/agendar/santa-casa"
+          />
 
-          <div className="w-full md:flex-1">
-            <CardLocal
-              nome="Banco de Sangue Hospital de Clínicas"
-              endereco="R. São Manoel, 543 - Rio Branco, Porto Alegre - RS"
-              horario="Segunda à Sexta das 8h às 17h. Sábado 8h às 12h"
-              rota="/locais/clinicas"
-            />
-          </div>
+          <CardLocal
+            nome="Banco de Sangue Hospital de Clínicas"
+            endereco="R. São Manoel, 543 - Rio Branco, Porto Alegre - RS"
+            horario="Segunda à Sexta das 8h às 17h. Sábado 8h às 12h"
+            rota="/locais/clinicas"
+          />
 
-          <div className="w-full md:flex-1">
-            <CardLocal
-              nome="Pulsa RS - Unidade Moinhos de Vento"
-              endereco="R. Tiradentes, 333 - subsolo - Moinhos de Vento, Porto Alegre - RS"
-              horario="Segunda à Sexta das 7h30 às 14h. Sábado 7h30 às 12h"
-              rota="/locais/moinhos"
-            />
-          </div>
+          <CardLocal
+            nome="Pulsa RS - Unidade Moinhos de Vento"
+            endereco="R. Tiradentes, 333 - subsolo - Moinhos de Vento, Porto Alegre - RS"
+            horario="Segunda à Sexta das 7h30 às 14h. Sábado 7h30 às 12h"
+            rota="/locais/moinhos"
+          />
+        </div>
+        <div className="mt-3 flex justify-end md:hidden">
+          <Link className="flex items-center text-button underline" to="/locais">
+            Todos os locais
+            <Icon icon="akar-icons:arrow-right" className="size-4" />
+          </Link>
         </div>
       </section>
 
-      <section className="flex flex-col gap-8 px-20 pt-10 pb-16">
+      <section className="flex flex-col gap-8 px-4.25 pt-9.5 pb-9.5 md:px-20 md:pt-10 md:pb-16">
         <CardActions
           title="Orientações para doar"
           description="Saiba o que fazer antes, durante e depois da doação."
