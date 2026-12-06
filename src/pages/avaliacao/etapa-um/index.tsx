@@ -21,10 +21,10 @@ export function EtapaUm() {
   ];
 
   const valorSelecionado =
-    respostas.jaDoouSangue === null ? null : respostas.jaDoouSangue ? "sim" : "nao";
+    respostas.jaDoouSangue === null ? null : respostas.jaDoouSangue ? "1" : "2";
 
   function selecionarResposta(valor: string) {
-    if (valor === "sim") {
+    if (valor === "1") {
       setRespostas({ ...respostas, jaDoouSangue: true });
     } else {
       setRespostas({

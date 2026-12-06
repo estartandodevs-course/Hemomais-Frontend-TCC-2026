@@ -62,11 +62,11 @@ export function EtapaDois() {
           <div className="mt-2 w-full">
             <CheckboxGroup
               titulo="Não lembro a data"
-              nomeCampo="nao Lembra Data"
+              nomeCampo="naoLembraData"
               opcoes={[
                 {
                   label: "Não lembro a data",
-                  valor: "nao Lembra Data",
+                  valor: "naoLembraData",
                 },
               ]}
               valoresSelecionados={naoLembraData ? ["naoLembraData"] : []}

@@ -1,9 +1,8 @@
-// MUDOU: tirei o import do useState, não precisa mais dele aqui
 import { useNavigate } from "react-router";
 import { EtapasAvaliacao } from "@/components/features/etapas-avaliacao";
 import { CheckboxGroup } from "@/components/modules/checkbox";
 import { Button } from "@/components/modules/button";
-// MUDOU: importar o useRespostas
+
 import { useRespostas } from "@/pages/avaliacao/use-respostas";
 
 export function EtapaQuatro() {
@@ -54,7 +53,7 @@ export function EtapaQuatro() {
     },
     {
       label: "Nenhuma destas",
-      valor: "",
+      valor: "9",
       exclusiva: true,
     },
   ];
@@ -62,7 +61,20 @@ export function EtapaQuatro() {
   const valoresSelecionados = respostas.situacoesSelecionadasIds.map(String);
 
   function selecionarSituacoes(valores: string[]) {
-    setRespostas({ ...respostas, situacoesSelecionadasIds: valores.map(Number) });
+    const ultimaOpcaoSelecionada = valores[valores.length - 1];
+
+    let novasSituacoes: number[];
+
+    if (ultimaOpcaoSelecionada === "9") {
+      novasSituacoes = [9];
+    } else {
+      novasSituacoes = valores.filter((valor) => valor !== "9").map(Number);
+    }
+
+    setRespostas({
+      ...respostas,
+      situacoesSelecionadasIds: novasSituacoes,
+    });
   }
 
   function avancarParaProximaEtapa(event: React.FormEvent<HTMLFormElement>) {
@@ -90,14 +102,12 @@ export function EtapaQuatro() {
             titulo="Selecione as situações"
             nomeCampo="situacoes"
             opcoes={opcoes}
-
             valoresSelecionados={valoresSelecionados}
             aoSelecionar={selecionarSituacoes}
           />
 
           <Button
             type="submit"
-
             disabled={respostas.situacoesSelecionadasIds.length === 0}
             className="mt-8 rounded-xl px-6 py-3 text-white"
           >
