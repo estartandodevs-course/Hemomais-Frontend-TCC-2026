@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Icon } from "@iconify/react";
+import { Menu } from "@/components/features/menu";
 import { Button } from "@/components/modules/button";
 
 export function Header() {
@@ -14,12 +14,7 @@ export function Header() {
           <Link to="/entrar">Entrar</Link>
         </Button>
 
-        <Icon
-          icon="mdi:menu"
-          width="44"
-          height="44"
-          className="flex items-center text-azul-escuro"
-        />
+        <Menu />
       </div>
     </header>
   );

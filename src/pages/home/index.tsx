@@ -27,7 +27,7 @@ export function Home() {
             <p className="mt-2 md:mt-8">Uma doação pode ajudar até 4 pessoas.</p>
 
             <Link
-              to="/avaliacao"
+              to="/introducao"
               className="rounded-x1 mt-10 mb-8 flex max-w-73.75 items-center justify-between gap-4 rounded-xl bg-azul-escuro px-6 py-3 text-neutro-100 no-underline md:mt-7.5 md:mb-23 md:max-w-109.75 md:px-8 md:py-8"
             >
               <div className="relative flex flex-col gap-3">
