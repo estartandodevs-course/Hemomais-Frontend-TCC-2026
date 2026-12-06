@@ -1,0 +1,94 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { Icon } from "@iconify/react";
+import { Button } from "@/components/modules/button";
+
+export function Menu() {
+  const [menuAberto, setMenuAberto] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setMenuAberto(true)}>
+        <Icon
+          icon="mdi:menu"
+          width="44"
+          height="44"
+          className="flex items-center text-azul-escuro"
+        />
+      </button>
+
+      {menuAberto && (
+        <div className="fixed inset-0 z-50 bg-black/50">
+          <div className="ml-auto flex h-full w-105 flex-col bg-white">
+            <div className="flex items-center justify-between border border-neutro-300 p-5">
+              <h2 className="text-xl font-bold text-azul-escuro">Menu</h2>
+
+              <button
+                className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-azul-escuro text-azul-escuro"
+                onClick={() => setMenuAberto(false)}
+              >
+                <Icon icon="lucide:x" width="24" height="24" />
+              </button>
+            </div>
+
+            <nav>
+              <Link
+                to="/"
+                className="flex items-center justify-between border-b border-neutro-300 p-6 font-bold text-azul-escuro hover:border-l-4 hover:border-l-azul-escuro hover:bg-azul-suave"
+              >
+                Início
+                <Icon icon="lucide:arrow-right" width="20" height="20" />
+              </Link>
+
+              <Link
+                to="/introducao"
+                className="flex items-center justify-between border-b border-neutro-300 p-6 font-bold text-azul-escuro hover:border-l-4 hover:border-l-azul-escuro hover:bg-azul-suave"
+              >
+                Quando posso doar?
+                <Icon icon="lucide:arrow-right" width="20" height="20" />
+              </Link>
+
+              <Link
+                to="/locais"
+                className="flex items-center justify-between border-b border-neutro-300 p-6 font-bold text-azul-escuro hover:border-l-4 hover:border-l-azul-escuro hover:bg-azul-suave"
+              >
+                Onde doar
+                <Icon icon="lucide:arrow-right" width="20" height="20" />
+              </Link>
+
+              <Link
+                to="/orientacoes"
+                className="flex items-center justify-between border-b border-neutro-300 p-6 font-bold text-azul-escuro hover:border-l-4 hover:border-l-azul-escuro hover:bg-azul-suave"
+              >
+                Orientações para doar
+                <Icon icon="lucide:arrow-right" width="20" height="20" />
+              </Link>
+            </nav>
+
+            <div className="mt-auto border-t border-neutro-300 p-5">
+              <Button variant="primary" type="button" className="w-full">
+                <Link to="/login">Entrar</Link>
+              </Button>
+
+              <p className="mt-3 text-center text-sm text-azul-escuro">
+                Acompanhe seus agendamentos e doações
+              </p>
+
+              <hr className="my-4 border-neutro-300" />
+
+              <p className="text-medium text-azul-escuro">
+                É de um hemocentro?{" "}
+                <Link
+                  to="/hemocentro"
+                  className="font-button text-button text-azul-escuro underline"
+                >
+                  Acesse a área do hemocentro
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
