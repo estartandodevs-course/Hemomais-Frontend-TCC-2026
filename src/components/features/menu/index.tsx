@@ -49,7 +49,7 @@ export function Menu() {
               </Link>
 
               <Link
-                to="/locais"
+                to="/locais-doacao"
                 className="flex items-center justify-between border-b border-neutro-300 p-6 font-bold text-azul-escuro hover:border-l-4 hover:border-l-azul-escuro hover:bg-azul-suave"
               >
                 Onde doar
