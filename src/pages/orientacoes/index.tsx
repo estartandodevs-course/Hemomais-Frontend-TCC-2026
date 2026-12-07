@@ -3,23 +3,23 @@ import { TextLink } from "@/components/modules/text-link";
 
 export function Orientacoes() {
   return (
-    <main className="sm;:px-8 px-20 pt-10 pb-20 lg:px-12">
+    <main className="px-4 py-9.5 md:px-20 md:pt-10 md:pb-20">
       <section>
         <TextLink destino="/" />
-        <h2 className="pt-10">Orientações para doar</h2>
+        <h2 className="pt-6 md:pt-10">Orientações para doar</h2>
         <p className="border-b-2 border-azul-claro pt-3 pb-10">
           Saiba o que fazer antes, durante e depois da doação.
         </p>
       </section>
 
-      <section className="grid grid-cols-1 gap-25 border-b-2 border-azul-claro md:grid-cols-[1fr_1fr] md:gap-10 lg:gap-16 xl:gap-25">
-        <div className="w-full max-w-117.25 pt-10 pb-10">
+      <section className="grid grid-cols-1 border-b-2 border-azul-claro md:grid-cols-[1fr_1fr] md:gap-25">
+        <div className="w-full max-w-117.25 pt-10 pb-8 md:pb-10">
           <h2>Antes da doação</h2>
           <p className="pt-3">
             Prepare-se com antecedência para chegar bem e doar com tranquilidade.
           </p>
         </div>
-        <div className="max-w-177.75 pt-10 pb-10">
+        <div className="max-w-177.75 pb-10 md:pt-10">
           <CardOrientacao
             className="mb-4"
             icone="lucide:id-card"

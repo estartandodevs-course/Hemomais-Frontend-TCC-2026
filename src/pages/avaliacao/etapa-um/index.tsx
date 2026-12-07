@@ -46,7 +46,7 @@ export function EtapaUm() {
     <EtapasAvaliacao etapaAtual={1} totalEtapas={6} linkVoltar="/introducao">
       <form
         onSubmit={avancarParaProximaEtapa}
-        className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12 lg:gap-20"
+        className="flex flex-col gap-8 md:flex-row md:justify-between"
       >
         <div className="flex flex-col">
           <h2 className="max-w-124.75 text-h2">Você já doou sangue alguma vez?</h2>
@@ -56,7 +56,7 @@ export function EtapaUm() {
           </p>
         </div>
 
-        <div className="w-full rounded-2xl border border-azul-claro p-5 sm:p-9">
+        <div className="w-full max-w-117.75 rounded-2xl border border-azul-claro p-5 sm:p-9">
           <RadioGroup
             titulo="Selecione uma opção"
             nomeCampo="jaDoouSangue"

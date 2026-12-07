@@ -58,7 +58,10 @@ export function Home() {
       <section className="px-4.25 pt-6 md:px-20 md:pt-10 md:pb-16">
         <div className="flex items-center justify-between gap-2">
           <h3 className="pb-8">Locais de doação</h3>
-          <Link className="hidden items-center pb-8 text-button underline md:flex" to="/locais">
+          <Link
+            className="hidden items-center pb-8 text-button underline md:flex"
+            to="/locais-doacao"
+          >
             Todos os locais
             <Icon icon="akar-icons:arrow-right" className="size-4" />
           </Link>
@@ -69,8 +72,9 @@ export function Home() {
             nome="Banco de Sangue - Santa Casa de Porto Alegre"
             endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
             horario="Segunda à Sexta das 8h às 17h30"
-            rota="/locais/santa-casa"
-            rotaAgendamento="/agendar/santa-casa"
+            rota="/detalhes-local
+            "
+            rotaAgendamento="/introducao-local"
           />
 
           <CardLocal
@@ -88,7 +92,7 @@ export function Home() {
           />
         </div>
         <div className="mt-3 flex justify-end md:hidden">
-          <Link className="flex items-center text-button underline" to="/locais">
+          <Link className="flex items-center text-button underline" to="/locais-doacao">
             Todos os locais
             <Icon icon="akar-icons:arrow-right" className="size-4" />
           </Link>
