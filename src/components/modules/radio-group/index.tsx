@@ -34,7 +34,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   return (
     <fieldset className="w-full" disabled={desabilitado}>
-      {titulo && <legend className="mb-3 text-button">{titulo}</legend>}
+      {titulo && <legend className="mb-3 text-button text-azul-escuro">{titulo}</legend>}
 
       <div
         className={`flex gap-2 ${direcao === "horizontal" ? "flex-row flex-wrap gap-6" : "flex-col"}`}
@@ -55,7 +55,8 @@ export function RadioGroup({
           return (
             <label
               key={`${nomeCampo}-${indice}`}
-              className={`flex cursor-pointer items-center gap-3 rounded-[10px] border-2 px-4.25 py-[12.5px] transition-colors hover:border-azul-escuro ${
+
+              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 transition-colors hover:border-azul-escuro ${
                 direcao === "horizontal" ? "w-auto max-w-none" : "w-full max-w-101.25"
               } ${classeEstado} ${!desabilitado ? coresEstado.foco : ""}`}
             >

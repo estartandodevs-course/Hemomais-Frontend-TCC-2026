@@ -36,7 +36,7 @@ export function Select({ className = "", helperText = "" }: SelectProps) {
           </SelectTrigger>
 
           <SelectContent align="start">
-            <SelectItem value="/hemocentros/1">Porto Alegre - Santa Casa</SelectItem>
+            <SelectItem value="/detalhes-local">Porto Alegre - Santa Casa</SelectItem>
 
             <SelectItem value="/hemocentros/2">Porto Alegre - Hospital de Clínicas</SelectItem>
 
