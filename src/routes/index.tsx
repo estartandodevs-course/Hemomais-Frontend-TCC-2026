@@ -11,6 +11,9 @@ import { EtapaTres } from "@/pages/avaliacao/etapa-tres";
 import { EtapaQuatro } from "@/pages/avaliacao/etapa-quatro";
 import { EtapaCinco } from "@/pages/avaliacao/etapa-cinco";
 import { EtapaSeis } from "@/pages/avaliacao/etapa-seis-final";
+import { LocaisDoacao } from "@/pages/locais-doacao";
+import { IntroducaoComLocal } from "@/pages/avaliacao/introducao-local";
+import { DetalhesLocal } from "@/pages/detalhes-local";
 
 export function AppRoutes() {
   return (
@@ -19,6 +22,9 @@ export function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="/orientacoes" element={<Orientacoes />} />
         <Route path="/introducao" element={<Introducao />} />
+        <Route path="/introducao-local" element={<IntroducaoComLocal />} />
+        <Route path="/locais-doacao" element={<LocaisDoacao />} />
+        <Route path="/detalhes-local" element={<DetalhesLocal />} />
 
         <Route path="/avaliacao" element={<FormularioAvaliacao />}>
           <Route path="etapa-um" element={<EtapaUm />} />
