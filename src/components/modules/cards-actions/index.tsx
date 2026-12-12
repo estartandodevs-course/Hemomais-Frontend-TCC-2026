@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 interface CardActionsProps {
   title: string;
-  description: string;
+  description?: string;
   linkText: string;
   href: string;
   variant?: "default" | "highlight";
@@ -24,7 +24,7 @@ export function CardActions({
 
       <p className="mt-3">{description}</p>
 
-      <Link to={href} className="mt-4 inline-flex items-center gap-1 text-link-small underline">
+      <Link to={href} className="mt-4 inline-flex items-center gap-1 text-link underline">
         {linkText}
         <Icon icon="akar-icons:arrow-right" className="size-4" />
       </Link>

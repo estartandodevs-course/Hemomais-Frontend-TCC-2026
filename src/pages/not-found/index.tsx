@@ -16,7 +16,7 @@ export function NotFound() {
       <h2 className="mt-2 text-xl font-semibold text-azul-escuro">Página não encontrada</h2>
 
       <p className="mt-3 text-body text-gray-500">
-        Parece que você tentou acessar uma página que não existe ou foi movida.
+        Parece que você tentou acessar uma página que ainda está em construção.
       </p>
 
       <div className="mt-6">

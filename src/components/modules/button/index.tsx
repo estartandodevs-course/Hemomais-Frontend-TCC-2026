@@ -29,7 +29,8 @@ const variantStyle: Record<ButtonVariant, string> = {
   secondary: tw(
     "border-btn-secondary-border bg-btn-secondary text-btn-secondary-text",
     "enabled:hover:bg-btn-secondary-hover enabled:active:bg-btn-secondary-pressed",
-    "disabled:border-btn-secondary-disabled disabled:bg-btn-secondary-disabled disabled:text-btn-secondary-disabled-text",
+    "disabled:border-btn-secondary-disabled disabled:bg-btn-secondary-disabled ",
+    "disabled:text-btn-secondary-disabled-text",
   ),
 };
 

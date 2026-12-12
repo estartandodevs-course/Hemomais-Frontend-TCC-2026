@@ -1,11 +1,17 @@
 import { CardOrientacao } from "@/components/modules/cards-orientacao";
-import { TextLink } from "@/components/modules/text-link";
+import { Icon } from "@iconify/react";
+import { useNavigate } from "react-router";
 
 export function Orientacoes() {
+  const navigate = useNavigate();
+
   return (
-    <main className="px-4 py-9.5 md:px-20 md:pt-10 md:pb-20">
-      <section>
-        <TextLink destino="/" />
+    <main>
+      <section className="px-4 py-9.5 md:px-20 md:pt-10 md:pb-20">
+        <div className="flex justify-start gap-2 text-button">
+          <Icon icon="akar-icons:arrow-left" className="size-4" />
+          <button onClick={() => navigate("/home-doador")}>Voltar</button>
+        </div>
         <h2 className="pt-6 md:pt-10">Orientações para doar</h2>
         <p className="border-b-2 border-azul-claro pt-3 pb-10">
           Saiba o que fazer antes, durante e depois da doação.
