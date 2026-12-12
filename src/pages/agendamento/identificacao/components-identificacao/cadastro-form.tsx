@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { Button } from "@/components/modules/button";
 import { CampoFormulario } from "@/components/modules/campo-formulario/campo-formulario";
 import { cadastrarUsuario } from "@/services/cadastro-usuario";
+import { loginUsuario } from "@/services/login-usuario";
 
 interface CadastroFormProps {
   onSuccess: (dados: unknown) => void;
@@ -49,19 +50,27 @@ export function CadastroForm({ onSuccess }: CadastroFormProps) {
         return;
       }
 
+      // Cria o cadastro do usuário.
       const dados = await cadastrarUsuario({
         nome,
-        email,
+        email: email.trim(),
         senha,
         confirmarSenha: confirmar,
         sexo: Number(sexoInformado),
         preTriagemId,
       });
 
-      // Salva o e-mail para exibir na tela de lembrete.
+      // Realiza login automaticamente após o cadastro.
+      const respostaLogin = await loginUsuario({
+        email: email.trim(),
+        senha,
+      });
+
+      // Salva o token e o e-mail.
+      sessionStorage.setItem("token", respostaLogin.token);
       sessionStorage.setItem("email", email.trim());
 
-      // Remove os dados temporários após o cadastro bem-sucedido.
+      // Remove os dados temporários após o cadastro.
       sessionStorage.removeItem("preTriagemId");
       sessionStorage.removeItem("sexoInformado");
 
@@ -71,7 +80,7 @@ export function CadastroForm({ onSuccess }: CadastroFormProps) {
 
       setErro(
         erroDoBack
-          ? "Não foi possível criar o cadastro."
+          ? "Não foi possível concluir o cadastro ou autenticar sua conta."
           : "Não foi possível conectar. Tente novamente.",
       );
     } finally {
