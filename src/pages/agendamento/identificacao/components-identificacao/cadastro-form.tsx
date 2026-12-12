@@ -5,7 +5,7 @@ import { Button } from "@/components/modules/button";
 import { CampoFormulario } from "@/components/modules/campo-formulario/campo-formulario";
 import { cadastrarUsuario } from "@/services/cadastro-usuario";
 import { loginUsuario } from "@/services/login-usuario";
-
+import { formatarNome } from "@/utils/formata-nome";
 interface CadastroFormProps {
   onSuccess: (dados: unknown) => void;
 }
@@ -52,7 +52,7 @@ export function CadastroForm({ onSuccess }: CadastroFormProps) {
 
       // Cria o cadastro do usuário.
       const dados = await cadastrarUsuario({
-        nome,
+        nome: formatarNome(nome),
         email: email.trim(),
         senha,
         confirmarSenha: confirmar,

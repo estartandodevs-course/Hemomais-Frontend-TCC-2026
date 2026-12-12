@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import { formatarNome } from "@/utils/formata-nome";
 import { CardProximaDoacao } from "@/components/features/card-proxima-doacao";
 import { buscarProximaDoacao, type ProximaDoacao } from "@/services/buscar-proxima-doacao";
 
@@ -36,11 +36,11 @@ export function HomeDoador() {
     carregarDados();
   }, []);
 
-  const primeiroNome = usuario?.nome?.trim().split(/\s+/)[0];
+  const primeiroNome = usuario?.nome ? formatarNome(usuario.nome).split(/\s+/)[0] : "doador";
 
   return (
     <main className="px-4.5 py-8 md:px-20 md:pb-20">
-      <h2 className="mb-6 text-h2 text-azul-acinzentado">Olá, {primeiroNome || "doador"}!</h2>
+      <h2 className="mb-6 text-h2 text-azul-acinzentado">Olá, {primeiroNome}!</h2>
 
       {carregando ? (
         <p className="text-lead">Carregando seus dados...</p>
