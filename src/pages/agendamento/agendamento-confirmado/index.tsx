@@ -1,7 +1,9 @@
 import { Navigate, useLocation, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
+
 import { CardAgendamento } from "@/components/features/card-agendamento";
 import { Button } from "@/components/modules/button";
+import type { AgendamentoCriado } from "@/services/criar-agendamento";
 
 const cuidados = [
   {
@@ -26,19 +28,24 @@ export function AgendamentoConfirmado() {
   const { state } = useLocation();
 
   const local = state?.local;
+  const agendamento = state?.agendamento as AgendamentoCriado | undefined;
+
   const data: string | undefined = state?.data;
   const horario: string | undefined = state?.horario;
   const email: string | undefined = state?.email;
+
   const lembrete: boolean = state?.lembrete ?? false;
 
-  // Sem os dados do agendamento (acesso direto ou F5), não há o que confirmar
-  if (!local || !data || !horario) return <Navigate to="/" replace />;
+  // Evita mostrar confirmação sem os dados necessários.
+  if (!local || !data || !horario || !agendamento?.id) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-10 text-azul-escuro md:px-10">
       <div className="grid gap-10 md:grid-cols-2">
         <section>
-          <h1 className="max-w-md text-h2">Tudo certo para sua doação!</h1>
+          <h1 className="max-w-md text-h1">Tudo certo para sua doação!</h1>
 
           <p className="pt-3 text-lead">
             Seu agendamento está confirmado. Enviamos os detalhes para o seu e-mail.

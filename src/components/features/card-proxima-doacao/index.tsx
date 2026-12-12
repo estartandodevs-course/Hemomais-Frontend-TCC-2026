@@ -5,12 +5,16 @@ import { useNavigate } from "react-router";
 interface CardProximaDoacaoProps {
   previsao: ProximaDoacao;
 }
-
 function formatarData(data: string | null) {
   if (!data) return "Data não disponível";
 
   const [ano, mes, dia] = data.split("-");
-  return `${dia}/${mes}/${ano}`;
+
+  const dataFormatada = new Date(Number(ano), Number(mes) - 1, Number(dia));
+
+  const mesPorExtenso = dataFormatada.toLocaleDateString("pt-BR", { month: "long" }).toUpperCase();
+
+  return `${dia} ${mesPorExtenso} ${ano}`;
 }
 
 export function CardProximaDoacao({ previsao }: CardProximaDoacaoProps) {
@@ -23,7 +27,7 @@ export function CardProximaDoacao({ previsao }: CardProximaDoacaoProps) {
 
         {previsao.possuiPrevisao ? (
           <div className="mt-7.5 grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6">
-            <h2 className="text-neutro-700 min-w-0 text-h2">{previsao.mensagem}</h2>
+            <h2 className="text-neutro-700 max-w-69 min-w-0 text-h2">{previsao.mensagem}</h2>
 
             <h1 className="text-h1 whitespace-nowrap text-azul-escuro">
               {formatarData(previsao.dataProximaDoacao)}

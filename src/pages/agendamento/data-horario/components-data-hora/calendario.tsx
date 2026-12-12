@@ -50,11 +50,11 @@ export function Calendario({ diaEscolhido, aoSelecionarDia, diasSemVaga = [] }: 
   }
 
   return (
-    <section className="max-w-159.5 rounded-lg border border-azul-claro bg-white p-8">
+    <section className="w-full max-w-159.5 rounded-xl bg-white p-8">
       <header className="mb-4 flex items-center justify-between">
         <h3 className="text-h3 font-bold">{nomeMes(ano, mes)}</h3>
 
-        <div className="flex gap-3 text-xl">
+        <div className="flex gap-3 text-xl text-azul-escuro">
           <button
             type="button"
             aria-label="Mês anterior"
@@ -71,9 +71,9 @@ export function Calendario({ diaEscolhido, aoSelecionarDia, diasSemVaga = [] }: 
         </div>
       </header>
 
-      <div className="grid grid-cols-5 gap-y-[14.31px] text-center text-sm">
+      <div className="grid grid-cols-5 gap-y-2 text-center">
         {DIAS_SEMANA.map((dia) => (
-          <span key={dia} className="mb-2 font-bold">
+          <span key={dia} className="mb-1 text-base font-semibold">
             {dia}
           </span>
         ))}
@@ -95,7 +95,7 @@ export function Calendario({ diaEscolhido, aoSelecionarDia, diasSemVaga = [] }: 
               aria-pressed={selecionado}
               onClick={() => aoSelecionarDia(data)}
               className={[
-                "mx-auto h-10 w-10 rounded",
+                "mx-auto flex items-center justify-center rounded-sm px-[43.73px] py-3.5 text-sm",
                 selecionado ? "bg-azul-escuro text-white" : "",
                 !disponivel ? "cursor-not-allowed text-gray-400 line-through" : "hover:bg-gray-100",
               ].join(" ")}
@@ -106,7 +106,7 @@ export function Calendario({ diaEscolhido, aoSelecionarDia, diasSemVaga = [] }: 
         })}
       </div>
 
-      <p className="text-mediu mt-4 border-t border-azul-claro pt-3 text-gray-500">
+      <p className="mt-4 border-t border-azul-claro pt-3 text-medium text-gray-500">
         Datas riscadas não têm atendimento ou já estão sem vagas.
       </p>
     </section>

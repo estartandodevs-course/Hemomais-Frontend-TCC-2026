@@ -12,18 +12,14 @@ export function LocalSelecionado({ local }: LocalSelecionadoProps) {
   const navigate = useNavigate();
 
   return (
-    <section className="mb-6 flex items-center gap-4 rounded-lg border border-azul-claro bg-white p-4">
+    <section className="mb-6 flex items-center gap-4 rounded-lg border border-azul-claro bg-white p-8">
       {local.img && (
-        <img
-          src={local.img}
-          alt={local.nome}
-          className="h-14 w-14 shrink-0 rounded-lg object-cover"
-        />
+        <img src={local.img} alt={local.nome} className="rounded-1 size-20 shrink-0 object-cover" />
       )}
 
       <div className="flex-1">
-        <p className="font-semibold">{local.nome}</p>
-        <p className="text-sm text-gray-500">{local.endereco}</p>
+        <p className="pb-3 text-label">{local.nome}</p>
+        <p className="text-medium text-gray-500">{local.endereco}</p>
       </div>
 
       <button

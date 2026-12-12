@@ -4,7 +4,12 @@ import { Icon } from "@iconify/react";
 import { nomeDiaCompleto } from "@/utils/datas";
 
 interface CardAgendamentoProps {
-  local: { id?: number; nome: string; endereco: string };
+  local: {
+    id?: string | number;
+    nome: string;
+    endereco: string;
+    img?: string;
+  };
   data: string;
   horario: string;
   variante?: "resumo" | "confirmado";
