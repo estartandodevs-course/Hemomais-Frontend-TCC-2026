@@ -7,6 +7,7 @@ import { Button } from "@/components/modules/button";
 import { useRespostas } from "@/pages/avaliacao/use-respostas";
 
 import { concluirAvaliacao } from "@/services/avaliacao";
+import { vincularAvaliacao } from "@/services/vincular-avaliacao";
 
 export function EtapaCinco() {
   const navigate = useNavigate();
@@ -43,29 +44,56 @@ export function EtapaCinco() {
   const valorSelecionado =
     respostas.respostaDiagnostico === null ? null : String(respostas.respostaDiagnostico);
 
-  function selecionarResposta(valor: string) {
-    setRespostas({ ...respostas, respostaDiagnostico: Number(valor) });
-  }
-
-  // Envia todas as respostas de uma vez e se der certo vai para a etapa 6
   async function avancarParaProximaEtapa(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (respostas.respostaDiagnostico === null) return;
 
+    if (respostas.jaDoouSangue === null) {
+      navigate("/avaliacao/etapa-um");
+      return;
+    }
+
+    if (respostas.sexoInformado === null) {
+      navigate("/avaliacao/etapa-tres");
+      return;
+    }
+
     setEnviando(true);
     setErro(false);
 
     try {
-      await concluirAvaliacao(respostas);
+      const resultado = await concluirAvaliacao(respostas);
+
+      // Guarda o ID da avaliação para utilizar após a identificação.
+      sessionStorage.setItem("preTriagemId", resultado.preTriagemId);
+      sessionStorage.setItem("sexoInformado", String(respostas.sexoInformado));
+
+      const token = sessionStorage.getItem("token");
+
+      // Se já estiver autenticado, vincula a nova avaliação.
+      if (token) {
+        await vincularAvaliacao(resultado.preTriagemId);
+
+        // A avaliação já foi vinculada ao usuário.
+        sessionStorage.removeItem("preTriagemId");
+        sessionStorage.removeItem("sexoInformado");
+      }
 
       navigate("/avaliacao/etapa-seis-final");
     } catch {
       setErro(true);
+    } finally {
       setEnviando(false);
     }
   }
 
+  function selecionarResposta(valor: string) {
+    setRespostas({
+      ...respostas,
+      respostaDiagnostico: Number(valor),
+    });
+  }
   return (
     <EtapasAvaliacao etapaAtual={5} totalEtapas={6} linkVoltar="/avaliacao/etapa-quatro">
       <form

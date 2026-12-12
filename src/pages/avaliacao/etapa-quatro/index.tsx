@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import { EtapasAvaliacao } from "@/components/features/etapas-avaliacao";
 import { CheckboxGroup } from "@/components/modules/checkbox";
@@ -9,6 +10,10 @@ export function EtapaQuatro() {
   const navigate = useNavigate();
 
   const { respostas, setRespostas } = useRespostas();
+
+  const [nenhumaDestasSelecionada, setNenhumaDestasSelecionada] = useState(false);
+
+  const [situacoesRespondidas, setSituacoesRespondidas] = useState(false);
 
   const opcoes = [
     {
@@ -58,23 +63,30 @@ export function EtapaQuatro() {
     },
   ];
 
-  const valoresSelecionados = respostas.situacoesSelecionadasIds.map(String);
+  const valoresSelecionados = nenhumaDestasSelecionada
+    ? ["9"]
+    : respostas.situacoesSelecionadasIds.map(String);
 
   function selecionarSituacoes(valores: string[]) {
-    const ultimaOpcaoSelecionada = valores[valores.length - 1];
+    const nenhumaDestas = valores.includes("9");
 
-    let novasSituacoes: number[];
+    if (nenhumaDestas) {
+      setNenhumaDestasSelecionada(true);
 
-    if (ultimaOpcaoSelecionada === "9") {
-      novasSituacoes = [9];
+      setRespostas({
+        ...respostas,
+        situacoesSelecionadasIds: [],
+      });
     } else {
-      novasSituacoes = valores.filter((valor) => valor !== "9").map(Number);
+      setNenhumaDestasSelecionada(false);
+
+      setRespostas({
+        ...respostas,
+        situacoesSelecionadasIds: valores.map(Number),
+      });
     }
 
-    setRespostas({
-      ...respostas,
-      situacoesSelecionadasIds: novasSituacoes,
-    });
+    setSituacoesRespondidas(valores.length > 0);
   }
 
   function avancarParaProximaEtapa(event: React.FormEvent<HTMLFormElement>) {
@@ -90,7 +102,7 @@ export function EtapaQuatro() {
         className="flex flex-col justify-between gap-10 lg:flex-row"
       >
         <div className="flex flex-col">
-          <h2 className="max-w-124.75 text-h2">
+          <h2 className="max-w-109.5 text-h2">
             Você passou por alguma destas situações recentemente?
           </h2>
 
@@ -108,7 +120,7 @@ export function EtapaQuatro() {
 
           <Button
             type="submit"
-            disabled={respostas.situacoesSelecionadasIds.length === 0}
+            disabled={!situacoesRespondidas}
             className="mt-8 rounded-xl px-6 py-3 text-white"
           >
             Continuar

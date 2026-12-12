@@ -38,7 +38,6 @@ export function EtapaUm() {
 
   function avancarParaProximaEtapa(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     navigate("/avaliacao/etapa-dois");
   }
 

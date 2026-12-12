@@ -20,7 +20,7 @@ export function EtapasAvaliacao({
   return (
     <main className="w-full">
       {/* Cabeçalho da avaliação */}
-      <div className="w-full px-4.5 pt-16 md:px-20">
+      <div className="w-full px-4.5 pt-10 md:px-20">
         {/* Link para voltar */}
         <Link to={linkVoltar} className="flex items-center justify-start gap-2 pb-8 text-button">
           <Icon icon="akar-icons:arrow-left" className="size-4" />

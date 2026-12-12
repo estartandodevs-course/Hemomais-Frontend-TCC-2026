@@ -49,12 +49,12 @@ export function IntroducaoComLocal() {
 
             {local ? (
               <>
-                <p className="mt-2 font-bold text-azul-escuro">{local.nome}</p>
+                <p className="mt-2 text-label text-azul-escuro">{local.nome}</p>
 
-                <p className="text-sm text-neutro-600">{local.endereco}</p>
+                <p className="text-label text-neutro-600">{local.endereco}</p>
               </>
             ) : (
-              <p className="mt-2 text-sm text-neutro-600">Nenhum local selecionado.</p>
+              <p className="mt-1 text-sm text-neutro-600">Nenhum local selecionado.</p>
             )}
           </div>
         </div>

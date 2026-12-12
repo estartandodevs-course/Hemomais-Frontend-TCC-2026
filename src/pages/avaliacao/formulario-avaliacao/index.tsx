@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Outlet } from "react-router";
+import { useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router";
+import { buscarDadosIniciais } from "@/services/dados-iniciais";
 
 export type Respostas = {
   jaDoouSangue: boolean | null;
@@ -10,7 +11,18 @@ export type Respostas = {
   respostaDiagnostico: number | null;
 };
 
+export type LocalEscolhido = {
+  id?: number;
+  nome: string;
+  endereco: string;
+  img?: string;
+};
+
 export function FormularioAvaliacao() {
+  const location = useLocation();
+
+  const [local] = useState<LocalEscolhido | null>(location.state?.local ?? null);
+
   const [respostas, setRespostas] = useState<Respostas>({
     jaDoouSangue: null,
     dataUltimaDoacao: null,
@@ -20,5 +32,28 @@ export function FormularioAvaliacao() {
     respostaDiagnostico: null,
   });
 
-  return <Outlet context={{ respostas, setRespostas }} />;
+  useEffect(() => {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) return;
+
+    async function carregarDadosIniciais() {
+      try {
+        const dados = await buscarDadosIniciais();
+
+        setRespostas((respostasAtuais) => ({
+          ...respostasAtuais,
+          jaDoouSangue: dados.jaDoouSangue,
+          dataUltimaDoacao: dados.dataUltimaDoacao,
+          sexoInformado: dados.sexoInformado,
+        }));
+      } catch (erro) {
+        console.error("Erro ao buscar dados iniciais:", erro);
+      }
+    }
+
+    carregarDadosIniciais();
+  }, []);
+
+  return <Outlet context={{ respostas, setRespostas, local }} />;
 }
