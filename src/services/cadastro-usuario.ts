@@ -1,19 +1,21 @@
-import { http } from "../infra/http";
+import { http } from "@/infra/http";
 
-interface CadastroUsuario {
+export type DadosCadastro = {
   nome: string;
   email: string;
-  telefone: string;
-  sexo: string;
   senha: string;
   confirmarSenha: string;
-}
+  telefone?: string;
+  sexo: number;
+  preTriagemId: string;
+};
 
-export async function buscarUsuarios(): Promise<CadastroUsuario[]> {
-  return http<CadastroUsuario[]>({
-    route: "/cadastro",
+export function cadastrarUsuario(dados: DadosCadastro) {
+  return http({
+    route: "/Auth/register",
     config: {
       method: "POST",
+      body: JSON.stringify(dados),
     },
   });
 }

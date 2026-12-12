@@ -1,15 +1,21 @@
-import { http } from "../infra/http";
+import { http } from "@/infra/http";
 
-interface LoginUsuario {
+export type DadosLogin = {
   email: string;
   senha: string;
+};
+
+export interface RespostaLogin {
+  mensagem: string;
+  token: string;
 }
 
-export async function buscarUsuarios(): Promise<LoginUsuario[]> {
-  return http<LoginUsuario[]>({
-    route: "/login",
+export function loginUsuario(dados: DadosLogin) {
+  return http<RespostaLogin>({
+    route: "/Auth/login",
     config: {
       method: "POST",
+      body: JSON.stringify(dados),
     },
   });
 }
