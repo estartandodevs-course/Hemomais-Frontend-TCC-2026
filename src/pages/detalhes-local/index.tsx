@@ -15,10 +15,10 @@ const horarios = [
 ];
 
 const estrutura = [
-  { icone: "lucide:hand", texto: "Doadores surdos devem vir com intérprete de Libras." },
+  { icone: "lucide:message-circle", texto: "Doadores surdos devem vir com intérprete de Libras." },
   { icone: "lucide:car", texto: "Estacionamento gratuito por 3 horas para doadores." },
-  { icone: "lucide:bus", texto: "Parada de ônibus a 100 m" },
-  { icone: "lucide:droplet", texto: "Doação de sangue e plaquetas" },
+  { icone: "lucide:bus-front	", texto: "Parada de ônibus a 100 m" },
+  { icone: "mdi:water-outline", texto: "Doação de sangue e plaquetas" },
 ];
 
 const antesDeIr = [
@@ -57,8 +57,8 @@ const contatos = [
 
 function IconeCirculo({ icone }: { icone: string }) {
   return (
-    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-azul-suave">
-      <Icon icon={icone} className="size-4 text-azul-escuro" />
+    <div className="flex size-[34.2px] shrink-0 items-center justify-center rounded-full bg-azul-suave">
+      <Icon icon={icone} className="size-5.5 text-azul-escuro" />
     </div>
   );
 }

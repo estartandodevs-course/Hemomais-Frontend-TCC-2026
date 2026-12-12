@@ -1,7 +1,17 @@
+import { useLocation } from "react-router";
 import { TextLink } from "@/components/modules/text-link";
 import { CardLocal } from "@/components/features/cards-local";
 
 export function LocaisDoacao() {
+  const location = useLocation();
+
+  // Verifica se a avaliação já foi concluída.
+  const avaliacaoConcluida = location.state?.avaliacaoConcluida === true;
+
+  // Recupera o local selecionado anteriormente, caso exista.
+
+  const rotaAgendamento = avaliacaoConcluida ? "/agendamento" : "/introducao-local";
+
   return (
     <section>
       <div className="px-4 py-9.5 md:px-20 md:pt-10 md:pb-20 md:pl-20">
@@ -18,7 +28,7 @@ export function LocaisDoacao() {
             endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
             horario="Segunda à Sexta das 8h às 17h30"
             rota="/detalhes-local"
-            rotaAgendamento="/avaliacao/introducao-local"
+            rotaAgendamento={rotaAgendamento}
           />
 
           <CardLocal

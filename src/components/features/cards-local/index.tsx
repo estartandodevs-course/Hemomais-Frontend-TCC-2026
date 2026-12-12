@@ -1,4 +1,5 @@
 import { useNavigate, Link } from "react-router";
+import { Icon } from "@iconify/react";
 import { Button } from "@/components/modules/button";
 
 interface CardLocalProps {
@@ -33,6 +34,7 @@ export function CardLocal({
           id,
           nome,
           endereco,
+          img,
         },
       },
     });
@@ -50,7 +52,7 @@ export function CardLocal({
           alt={nome}
           className={
             layout === "horizontal"
-              ? "h-43.5 w-43.5 shrink-0 rounded-lg object-cover"
+              ? "h-55 w-55 shrink-0 rounded-lg object-cover"
               : "h-32 w-full rounded-lg object-cover sm:h-27.5 sm:w-27.5 sm:shrink-0"
           }
         />
@@ -64,13 +66,11 @@ export function CardLocal({
         <p className="pt-3 text-body">{endereco}</p>
 
         <div className="mt-2">
-          <p
-            className={`text-button text-azul-escuro ${layout === "horizontal" ? "pt-3" : "pt-8"}`}
-          >
-            Horários para a doação
-          </p>
+          {layout !== "horizontal" && (
+            <p className="pt-8 text-button text-azul-escuro">Horários para a doação</p>
+          )}
 
-          <p className="pb-3 text-medium">{horario}</p>
+          <p className="text-medium">{horario}</p>
         </div>
 
         <div
@@ -92,9 +92,16 @@ export function CardLocal({
 
               <Link
                 to={rota}
-                className={`text-button underline ${layout === "horizontal" ? "" : "pt-3 pb-8.5"}`}
+                className={`text-button underline ${
+                  layout === "horizontal"
+                    ? "flex items-center gap-1 text-azul-escuro"
+                    : "pt-3 pb-8.5"
+                }`}
               >
                 Sobre o local
+                {layout === "horizontal" && (
+                  <Icon icon="akar-icons:arrow-right" className="size-4" />
+                )}
               </Link>
             </>
           ) : (
