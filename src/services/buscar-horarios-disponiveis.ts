@@ -5,12 +5,6 @@ export async function buscarHorariosDisponiveis(
   localDoacaoId: number | string,
   data: string,
 ): Promise<string[]> {
-  const token = sessionStorage.getItem("token");
-
-  if (!token) {
-    throw new Error("Usuário não autenticado.");
-  }
-
   const parametros = new URLSearchParams({
     localDoacaoId: String(localDoacaoId),
     data,
@@ -19,7 +13,6 @@ export async function buscarHorariosDisponiveis(
   const resposta = await fetch(`${BASE_URL}/agendamentos/horarios-disponiveis?${parametros}`, {
     method: "GET",
     headers: {
-      Authorization: `Bearer ${token}`,
       Accept: "application/json",
     },
   });
