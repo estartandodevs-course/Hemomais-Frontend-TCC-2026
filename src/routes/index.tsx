@@ -28,7 +28,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<RootLayout />}>
         <Route index element={<Home />} />
-        <Route path="/home-doador" element={<HomeDoador />} />
+
         <Route path="/orientacoes" element={<Orientacoes />} />
         <Route path="/introducao" element={<Introducao />} />
         <Route path="/introducao-local" element={<IntroducaoComLocal />} />
@@ -45,13 +45,13 @@ export function AppRoutes() {
         <Route path="/agendamento" element={<DataHorario />} />
         <Route path="/identificacao" element={<Identificacao />} />
         <Route path="/lembrete" element={<Lembrete />} />
-        <Route path="/agendamento-confirmado" element={<AgendamentoConfirmado />} />
+
         <Route path="/login" element={<Login />} />
+
         <Route element={<ProtectedRoute />}>
           <Route path="/home-doador" element={<HomeDoador />} />
-
-          <Route path="/home-doador" element={<HomeDoador />} />
-          <Route path="/meus-dados" element={<MeusDados />} />
+          <Route path="/meus-dados" element={<MeusDados />} />{" "}
+          <Route path="/agendamento-confirmado" element={<AgendamentoConfirmado />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

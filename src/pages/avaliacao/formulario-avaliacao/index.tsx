@@ -12,7 +12,7 @@ export type Respostas = {
 };
 
 export type LocalEscolhido = {
-  id?: number;
+  id: string;
   nome: string;
   endereco: string;
   img?: string;

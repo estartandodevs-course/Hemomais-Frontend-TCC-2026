@@ -4,9 +4,10 @@ import { Button } from "@/components/modules/button";
 import { TextLink } from "@/components/modules/text-link";
 
 interface IntroducaoComLocal {
-  id: number;
+  id: string;
   nome: string;
   endereco: string;
+  img?: string;
 }
 
 export function IntroducaoComLocal() {

@@ -7,25 +7,29 @@ export function Orientacoes() {
 
   return (
     <main>
-      <section className="px-4 py-9.5 md:px-20 md:pt-10 md:pb-20">
+      <section className="px-4.5 py-9.5 md:px-20 md:pt-10 md:pb-20">
         <div className="flex justify-start gap-2 text-button">
           <Icon icon="akar-icons:arrow-left" className="size-4" />
           <button onClick={() => navigate("/home-doador")}>Voltar</button>
         </div>
+
         <h2 className="pt-6 md:pt-10">Orientações para doar</h2>
-        <p className="border-b-2 border-azul-claro pt-3 pb-10">
+
+        <p className="border-b-2 border-azul-claro pt-3 pb-8 md:pb-10">
           Saiba o que fazer antes, durante e depois da doação.
         </p>
       </section>
 
-      <section className="grid grid-cols-1 border-b-2 border-azul-claro md:grid-cols-[1fr_1fr] md:gap-25">
-        <div className="w-full max-w-117.25 pt-10 pb-8 md:pb-10">
+      {/* Antes da doação */}
+      <section className="grid grid-cols-1 gap-6 border-b-2 border-azul-claro px-4.5 pb-8 md:grid-cols-[1fr_1fr] md:gap-10 md:px-20 md:py-10 xl:gap-25">
+        <div className="w-full max-w-117.25">
           <h2>Antes da doação</h2>
           <p className="pt-3">
             Prepare-se com antecedência para chegar bem e doar com tranquilidade.
           </p>
         </div>
-        <div className="max-w-177.75 pb-10 md:pt-10">
+
+        <div className="w-full max-w-177.75">
           <CardOrientacao
             className="mb-4"
             icone="lucide:id-card"
@@ -64,12 +68,14 @@ export function Orientacoes() {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-25 border-b-2 border-azul-claro pt-10 pb-10 md:grid-cols-[1fr_1fr] md:gap-10 lg:gap-16 xl:gap-25">
+      {/* Durante a doação */}
+      <section className="grid grid-cols-1 gap-6 border-b-2 border-azul-claro px-4.5 py-8 md:grid-cols-[1fr_1fr] md:gap-10 md:px-20 md:py-10 xl:gap-25">
         <div className="w-full max-w-117.25">
           <h2>Durante a doação</h2>
-          <p>Saiba o que esperar em cada etapa e como ajudar a equipe.</p>
+          <p className="pt-3">Saiba o que esperar em cada etapa e como ajudar a equipe.</p>
         </div>
-        <div className="max-w-177.75">
+
+        <div className="w-full max-w-177.75">
           <CardOrientacao
             className="mb-4"
             icone="lucide:file-plus-corner"
@@ -90,15 +96,17 @@ export function Orientacoes() {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-25 pt-10 md:grid-cols-[1fr_1fr] md:gap-10 lg:gap-16 xl:gap-25">
+      {/* Após a doação */}
+      <section className="grid grid-cols-1 gap-6 px-4.5 py-8 md:grid-cols-[1fr_1fr] md:gap-10 md:px-20 md:py-10 xl:gap-25">
         <div className="w-full max-w-117.25">
           <h2>Após a doação</h2>
-          <p>
+          <p className="pt-3">
             Confira os cuidados necessários para se recuperar bem, evitar desconfortos e retomar
             suas atividades com segurança.
           </p>
         </div>
-        <div className="max-w-177.75">
+
+        <div className="w-full max-w-177.75">
           <CardOrientacao
             className="mb-4"
             icone="lucide:sandwich"

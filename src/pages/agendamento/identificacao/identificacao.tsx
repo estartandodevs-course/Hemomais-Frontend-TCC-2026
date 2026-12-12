@@ -2,12 +2,18 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { EtapasAvaliacao } from "@/components/features/etapas-avaliacao";
-
 import { LoginForm } from "@/pages/agendamento/identificacao/components-identificacao/login-form";
 import { CadastroForm } from "@/pages/agendamento/identificacao/components-identificacao/cadastro-form";
 import { CardAgendamento } from "@/components/features/card-agendamento";
 
 type Modo = "entrar" | "cadastro";
+
+interface DadosIdentificacao {
+  email?: string;
+  usuario?: {
+    email?: string;
+  };
+}
 
 export function Identificacao() {
   const navigate = useNavigate();
@@ -20,8 +26,21 @@ export function Identificacao() {
   const [modo, setModo] = useState<Modo>("entrar");
 
   function finalizarIdentificacao(dados: unknown) {
+    const dadosUsuario = dados as DadosIdentificacao;
+
+    const email =
+      dadosUsuario?.email ??
+      dadosUsuario?.usuario?.email ??
+      sessionStorage.getItem("email") ??
+      undefined;
+
     navigate("/lembrete", {
-      state: { dados, local, data, horario },
+      state: {
+        local,
+        data,
+        horario,
+        email,
+      },
     });
   }
 
@@ -30,7 +49,6 @@ export function Identificacao() {
   return (
     <EtapasAvaliacao etapaAtual={1} totalEtapas={2} linkVoltar="/agendamento">
       <div className="grid grid-cols-1 items-start gap-8 text-azul-escuro lg:grid-cols-[minmax(0,1fr)_376px]">
-        {/* Formulário de login ou cadastro */}
         <div>
           {cadastro ? (
             <CadastroForm onSuccess={finalizarIdentificacao} />
@@ -51,7 +69,6 @@ export function Identificacao() {
           </p>
         </div>
 
-        {/* Card de agendamento */}
         {data && horario && local && (
           <CardAgendamento
             local={local}

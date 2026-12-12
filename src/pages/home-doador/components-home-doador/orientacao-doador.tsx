@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 export function OrientacoesDoacao() {
   return (
-    <section className="rounded-xl bg-white px-8 py-8.75">
+    <section className="rounded-lg bg-white px-8 py-8.75">
       <h2 className="text-h3 text-azul-escuro">Orientações para doar</h2>
 
       <p className="mt-3 text-sm text-neutro-600">

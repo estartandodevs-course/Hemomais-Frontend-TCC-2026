@@ -1,14 +1,27 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/modules/button";
 
 export function Menu() {
   const [menuAberto, setMenuAberto] = useState(false);
 
+  const navigate = useNavigate();
+
+  const estaAutenticado = Boolean(sessionStorage.getItem("token"));
+
+  function sairDaConta() {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("preTriagemId");
+    sessionStorage.removeItem("sexoInformado");
+
+    setMenuAberto(false);
+    navigate("/identificacao", { replace: true });
+  }
+
   return (
     <>
-      <button onClick={() => setMenuAberto(true)} aria-label="Abrir menu">
+      <button type="button" onClick={() => setMenuAberto(true)} aria-label="Abrir menu">
         <Icon
           icon="mdi:menu"
           width="44"
@@ -24,6 +37,7 @@ export function Menu() {
               <h2 className="text-xl font-bold text-azul-escuro">Menu</h2>
 
               <button
+                type="button"
                 className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-azul-escuro text-azul-escuro"
                 onClick={() => setMenuAberto(false)}
                 aria-label="Fechar menu"
@@ -71,15 +85,52 @@ export function Menu() {
             </nav>
 
             <div className="mt-auto border-t border-neutro-300 p-4 md:p-5">
-              <Button variant="primary" type="button" className="w-full">
-                <Link to="/identificacao" onClick={() => setMenuAberto(false)}>
-                  Entrar
-                </Link>
-              </Button>
+              {estaAutenticado ? (
+                <>
+                  <Button
+                    variant="primary"
+                    type="button"
+                    className="w-full"
+                    onClick={() => {
+                      setMenuAberto(false);
+                      navigate("/home-doador");
+                    }}
+                  >
+                    Área do doador
+                  </Button>
 
-              <p className="mt-3 text-center text-sm text-azul-escuro">
-                Acompanhe seus agendamentos e doações
-              </p>
+                  <p className="text-small mt-3 text-center text-azul-escuro">
+                    Acompanhe seus agendamentos e doações
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={sairDaConta}
+                    className="mt-5 flex w-full items-center justify-center gap-2 border-t border-neutro-300 pt-4 text-button text-vermelho"
+                  >
+                    <Icon icon="lucide:log-out" width="18" height="18" />
+                    Sair da conta
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    variant="primary"
+                    type="button"
+                    className="w-full"
+                    onClick={() => {
+                      setMenuAberto(false);
+                      navigate("/identificacao");
+                    }}
+                  >
+                    Entrar
+                  </Button>
+
+                  <p className="mt-3 text-center text-sm text-azul-escuro">
+                    Acompanhe seus agendamentos e doações
+                  </p>
+                </>
+              )}
 
               <hr className="my-4 border-neutro-300" />
 

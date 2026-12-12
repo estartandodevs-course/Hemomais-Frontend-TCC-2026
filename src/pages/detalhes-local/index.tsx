@@ -1,13 +1,14 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/modules/button";
 import { TextLink } from "@/components/modules/text-link";
 
-// depois pegar do back.
-const local = {
-  nome: "Banco de Sangue - Santa Casa de Porto Alegre",
-  endereco: "Av. Independência, 75 – Centro Histórico, Porto Alegre – RS, 90020-090",
-};
+interface LocalSelecionado {
+  id?: string | number;
+  nome: string;
+  endereco: string;
+  img?: string;
+}
 
 const horarios = [
   { dia: "Segunda a sexta", horario: "7h30 às 17h30" },
@@ -15,10 +16,22 @@ const horarios = [
 ];
 
 const estrutura = [
-  { icone: "lucide:message-circle", texto: "Doadores surdos devem vir com intérprete de Libras." },
-  { icone: "lucide:car", texto: "Estacionamento gratuito por 3 horas para doadores." },
-  { icone: "lucide:bus-front	", texto: "Parada de ônibus a 100 m" },
-  { icone: "mdi:water-outline", texto: "Doação de sangue e plaquetas" },
+  {
+    icone: "lucide:message-circle",
+    texto: "Doadores surdos devem vir com intérprete de Libras.",
+  },
+  {
+    icone: "lucide:car",
+    texto: "Estacionamento gratuito por 3 horas para doadores.",
+  },
+  {
+    icone: "lucide:bus-front",
+    texto: "Parada de ônibus a 100 m",
+  },
+  {
+    icone: "mdi:water-outline",
+    texto: "Doação de sangue e plaquetas",
+  },
 ];
 
 const antesDeIr = [
@@ -40,7 +53,12 @@ const antesDeIr = [
 ];
 
 const contatos = [
-  { icone: "lucide:phone", rotulo: "Telefone", texto: "(51) 3214-8025", href: "tel:5132148025" },
+  {
+    icone: "lucide:phone",
+    rotulo: "Telefone",
+    texto: "(51) 3214-8025",
+    href: "tel:5132148025",
+  },
   {
     icone: "lucide:message-circle",
     rotulo: "WhatsApp",
@@ -65,6 +83,41 @@ function IconeCirculo({ icone }: { icone: string }) {
 
 export function DetalhesLocal() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const local = location.state?.local as LocalSelecionado | undefined;
+
+  console.log("LOCAL RECEBIDO EM DETALHES:", local);
+  console.log("ID DO LOCAL EM DETALHES:", local?.id);
+
+  function comecarAgendamento() {
+    if (!local?.id) {
+      console.error("Não foi possível iniciar: ID do local não encontrado.", local);
+      return;
+    }
+
+    console.log("LOCAL ENVIADO PARA INTRODUÇÃO:", local);
+
+    navigate("/introducao-local", {
+      state: {
+        local: {
+          ...local,
+          id: local.id,
+        },
+      },
+    });
+  }
+
+  if (!local) {
+    return (
+      <section className="px-5 py-10 md:px-20">
+        <TextLink destino="/locais-doacao" />
+        <p className="mt-8 text-azul-escuro">
+          Local não encontrado. Volte à lista de locais e selecione novamente.
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section className="px-5 pt-10 pb-20 md:px-20">
@@ -105,7 +158,6 @@ export function DetalhesLocal() {
 
               <li className="flex items-center justify-between py-3 text-sm text-neutro-600">
                 <span>Domingo e feriados</span>
-
                 <span className="flex items-center gap-1">
                   <Icon icon="lucide:circle-minus" className="size-4" />
                   Fechado
@@ -193,17 +245,7 @@ export function DetalhesLocal() {
 
             <Button
               className="mt-4 w-full rounded-xl px-6 py-3 text-white"
-              onClick={() =>
-                navigate("/introducao-local", {
-                  state: {
-                    local: {
-                      id: 1,
-                      nome: "Banco de Sangue – Santa Casa",
-                      endereco: "Av. Independência, 75 · Centro Histórico",
-                    },
-                  },
-                })
-              }
+              onClick={comecarAgendamento}
             >
               Começar agendamento
             </Button>
@@ -225,7 +267,6 @@ export function DetalhesLocal() {
 
                   <div className="flex flex-col">
                     <span className="text-caption text-neutro-600">{rotulo}</span>
-
                     <a href={href} className="text-button text-azul-escuro underline">
                       {texto}
                     </a>
