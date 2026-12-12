@@ -1,10 +1,50 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Icon } from "@iconify/react";
 import { Select } from "@/components/modules/select";
 import { CardLocal } from "@/components/features/cards-local";
 import { CardActions } from "@/components/modules/cards-actions";
 
+interface Local {
+  id: string;
+  nome: string;
+  endereco: string;
+}
+
+const BASE_URL =
+  import.meta.env.VITE_API_URL ?? "https://tgej7y5vn6.execute-api.us-east-1.amazonaws.com/api";
+
 export function Home() {
+  const [local, setLocal] = useState<Local | null>(null);
+  const [carregando, setCarregando] = useState(true);
+
+  useEffect(() => {
+    async function buscarLocal() {
+      try {
+        const resposta = await fetch(`${BASE_URL}/locais-doacao`);
+
+        if (!resposta.ok) {
+          throw new Error("Não foi possível buscar os locais de doação.");
+        }
+
+        const locais: Local[] = await resposta.json();
+
+        const santaCasa = locais.find((item) => item.nome.includes("Santa Casa"));
+
+        if (santaCasa) {
+          console.log("SANTA CASA RECEBIDA NA HOME:", santaCasa);
+          setLocal(santaCasa);
+        }
+      } catch (erro) {
+        console.error("Erro ao buscar local na Home:", erro);
+      } finally {
+        setCarregando(false);
+      }
+    }
+
+    buscarLocal();
+  }, []);
+
   return (
     <>
       <section className="relative w-full overflow-hidden">
@@ -46,6 +86,7 @@ export function Home() {
       <section className="px-4.25 pt-7.5 pb-6 md:px-20 md:pt-20 md:pb-16">
         <div className="rounded-lg bg-white px-10 pt-8 pb-12.75">
           <h2 className="pb-6 text-h4 md:pb-8 md:text-h2">Onde voce quer doar?</h2>
+
           <div className="flex gap-4">
             <Select
               className="w-full max-w-129.5"
@@ -58,6 +99,7 @@ export function Home() {
       <section className="px-4.25 pt-6 md:px-20 md:pt-10 md:pb-16">
         <div className="flex items-center justify-between gap-2">
           <h3 className="pb-8">Locais de doação</h3>
+
           <Link
             className="hidden items-center pb-8 text-button underline md:flex"
             to="/locais-doacao"
@@ -68,14 +110,20 @@ export function Home() {
         </div>
 
         <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <CardLocal
-            nome="Banco de Sangue - Santa Casa de Porto Alegre"
-            endereco="Av. Independência, 75 - Centro Histórico, Porto Alegre - RS"
-            horario="Segunda à Sexta das 8h às 17h30"
-            rota="/detalhes-local
-            "
-            rotaAgendamento="/introducao-local"
-          />
+          {carregando ? (
+            <p>Carregando locais...</p>
+          ) : local ? (
+            <CardLocal
+              id={local.id}
+              nome={local.nome}
+              endereco={local.endereco}
+              horario="Segunda a sexta das 7h30 às 17h30. Sábado 8h às 12h"
+              rota="/detalhes-local"
+              rotaAgendamento="/introducao-local"
+            />
+          ) : (
+            <p>Não foi possível carregar o Banco de Sangue Santa Casa.</p>
+          )}
 
           <CardLocal
             nome="Banco de Sangue Hospital de Clínicas"
@@ -91,6 +139,7 @@ export function Home() {
             rota="/locais/moinhos"
           />
         </div>
+
         <div className="mt-3 flex justify-end md:hidden">
           <Link className="flex items-center text-button underline" to="/locais-doacao">
             Todos os locais

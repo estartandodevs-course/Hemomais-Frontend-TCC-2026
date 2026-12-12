@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 export function AcessoRapido() {
   return (
-    <section className="rounded-xl bg-white px-8 py-[30.5px]">
+    <section className="rounded-lg bg-white px-8 py-[30.5px]">
       <Link
         to="/preferencias-comunicacao"
         className="flex items-center justify-between border-b border-azul-claro py-4.25"

@@ -1,36 +1,49 @@
 import { useEffect, useState } from "react";
+
 import { CardProximaDoacao } from "@/components/features/card-proxima-doacao";
 import { buscarProximaDoacao, type ProximaDoacao } from "@/services/buscar-proxima-doacao";
+
+import { buscarUsuarioAtual, type Usuario } from "@/services/buscar-usuario-atual";
+
 import { AcessoRapido } from "@/pages/home-doador/components-home-doador/acesso-rapido";
 import { OrientacoesDoacao } from "@/pages/home-doador/components-home-doador/orientacao-doador";
 import { HistoricoDoacoes } from "@/pages/home-doador/components-home-doador/historico";
 
 export function HomeDoador() {
   const [previsao, setPrevisao] = useState<ProximaDoacao | null>(null);
+  const [usuario, setUsuario] = useState<Usuario | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    async function carregarPrevisao() {
+    async function carregarDados() {
       try {
-        const dados = await buscarProximaDoacao();
-        setPrevisao(dados);
-      } catch {
-        setErro("Não foi possível carregar sua próxima doação.");
+        const [dadosPrevisao, dadosUsuario] = await Promise.all([
+          buscarProximaDoacao(),
+          buscarUsuarioAtual(),
+        ]);
+
+        setPrevisao(dadosPrevisao);
+        setUsuario(dadosUsuario);
+      } catch (error) {
+        console.error("Erro ao carregar dados do doador:", error);
+        setErro("Não foi possível carregar seus dados.");
       } finally {
         setCarregando(false);
       }
     }
 
-    carregarPrevisao();
+    carregarDados();
   }, []);
+
+  const primeiroNome = usuario?.nome?.trim().split(/\s+/)[0];
 
   return (
     <main className="px-4.5 py-8 md:px-20 md:pb-20">
-      <h1 className="mb-6 text-h2 text-neutro-600">Olá, doador!</h1>
+      <h2 className="mb-6 text-h2 text-azul-acinzentado">Olá, {primeiroNome || "doador"}!</h2>
 
       {carregando ? (
-        <p className="text-lead">Carregando sua próxima doação...</p>
+        <p className="text-lead">Carregando seus dados...</p>
       ) : erro ? (
         <p>{erro}</p>
       ) : previsao ? (

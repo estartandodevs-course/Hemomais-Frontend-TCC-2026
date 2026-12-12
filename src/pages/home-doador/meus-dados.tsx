@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 import { buscarMeusDados, type DadosUsuario } from "@/services/buscar-meus-dados";
 
+function formatarSexo(sexo: number | null) {
+  const opcoes: Record<number, string> = {
+    1: "Feminino",
+    2: "Masculino",
+  };
+
+  return sexo !== null ? (opcoes[sexo] ?? "Não informado") : "Não informado";
+}
+
 export function MeusDados() {
   const [dados, setDados] = useState<DadosUsuario | null>(null);
   const [carregando, setCarregando] = useState(true);
@@ -66,7 +75,7 @@ export function MeusDados() {
 
           <div>
             <span className="text-neutro-500 text-sm">Sexo informado</span>
-            <p className="text-neutro-700 mt-1 font-medium">{dados.sexo}</p>
+            <p className="text-neutro-700 mt-1 font-medium">{formatarSexo(dados.sexo)}</p>
           </div>
         </div>
       </section>
