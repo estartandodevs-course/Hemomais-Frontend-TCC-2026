@@ -1,4 +1,4 @@
-# 🩸 Hemo+ — Conectando pessoas à doação de sangue
+# Hemo+ — Conectando pessoas à doação de sangue
 
 O **Hemo+** é uma plataforma desenvolvida com o objetivo de facilitar o acesso à doação de sangue, aproximando doadores dos hemocentros e tornando o processo de agendamento mais simples, acessível e organizado.
 
@@ -146,7 +146,7 @@ O Hemo+ foi desenvolvido de forma colaborativa por uma equipe multidisciplinar, 
 
 ## Propósito
 
-## ❤️ Propósito do Hemo+
+## Propósito do Hemo+
 
 Acreditamos que salvar vidas deve ser um gesto cada vez mais acessível.
 
@@ -158,8 +158,13 @@ Mais do que facilitar um processo, queremos incentivar a solidariedade, fortalec
 
 **Doe sangue. Compartilhe vida.**
 
-## 🎬 Demonstração
+## Demonstração
 
 Veja o Hemo+ em funcionamento:
 
-![Demonstração do Hemo+](/public/demonstracao/demonstracao.gif)
+![Demonstração do Hemo+](/public/demonstracao/menu.png)
+![Demonstração do Hemo+](/public/demonstracao/locais-de-doacao.png)
+![Demonstração do Hemo+](/public/demonstracao/avaliacao-um.png)
+![Demonstração do Hemo+](/public/demonstracao/avaliacao-dois.png)
+![Demonstração do Hemo+](/public/demonstracao/area-do-doador.png)
+![Demonstração do Hemo+](/public/demonstracao/lembrete.png)
