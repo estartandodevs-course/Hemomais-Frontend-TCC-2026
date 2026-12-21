@@ -162,6 +162,7 @@ Mais do que facilitar um processo, queremos incentivar a solidariedade, fortalec
 
 Veja o Hemo+ em funcionamento:
 
+![Demonstração do Hemo+](/public/demonstracao/demonstracao.gif)
 ![Demonstração do Hemo+](/public/demonstracao/menu.png)
 ![Demonstração do Hemo+](/public/demonstracao/locais-de-doacao.png)
 ![Demonstração do Hemo+](/public/demonstracao/avaliacao-um.png)
